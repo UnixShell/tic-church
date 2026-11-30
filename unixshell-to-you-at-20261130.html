@@ -1,0 +1,492 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#0b1120"><meta name="description" content="送给三十岁的你：关于时间、复利、风险、健康与人生选择的深度思想专题。"><title>送给三十岁的你 | UNIXSHELL</title><style>
+        :root {
+            --bg-dark: #0b1120;
+            --card-bg: #151f32;
+            --card-border: #283650;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-red: #f43f5e;
+            --accent-amber: #fbbf24;
+            --accent-emerald: #34d399;
+            --code-bg: #070b14;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Meiryo", sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: max(20px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+            overflow-x: hidden;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Top Bar with Language Switcher & Nav */
+        .top-toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 17, 32, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            margin: 0 -14px 20px -14px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .quick-nav {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            flex-grow: 1;
+        }
+        .quick-nav::-webkit-scrollbar {
+            display: none;
+        }
+        .nav-pill {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            transition: all 0.2s;
+        }
+        .nav-pill:active, .nav-pill:hover {
+            color: #fff;
+            border-color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.15);
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background: var(--accent-blue);
+            color: #0b1120;
+        }
+
+        /* Header Styles */
+        header {
+            border-bottom: 2px solid var(--accent-blue);
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .badge-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .badge-red { background: rgba(244, 63, 94, 0.18); color: var(--accent-red); border: 1px solid rgba(244, 63, 94, 0.5); }
+        .badge-blue { background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.5); }
+        .badge-amber { background: rgba(251, 191, 36, 0.15); color: var(--accent-amber); border: 1px solid rgba(251, 191, 36, 0.5); }
+
+        h1 {
+            font-size: clamp(1.35rem, 4.8vw, 1.85rem);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.35;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        /* Alert Banner */
+        .alert-box {
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            border-left: 4px solid var(--accent-red);
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            font-size: 0.92rem;
+        }
+
+        .alert-title {
+            color: var(--accent-red);
+            font-weight: 700;
+            font-size: 0.96rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 18px 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+            scroll-margin-top: 60px;
+        }
+
+        @media (min-width: 640px) {
+            body { padding: 30px 24px; }
+            .section-card { padding: 26px 28px; margin-bottom: 26px; }
+            .top-toolbar { margin: 0 0 24px 0; border-radius: 8px; }
+        }
+
+        h2 {
+            font-size: clamp(1.12rem, 3.8vw, 1.3rem);
+            color: var(--accent-blue);
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        @media (min-width: 640px) {
+            h2 {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        h2 span.en-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h3 {
+            font-size: 1rem;
+            color: var(--accent-amber);
+            margin: 16px 0 8px 0;
+            line-height: 1.4;
+        }
+
+        p {
+            font-size: 0.94rem;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-position: outside;
+            margin-left: 18px;
+            margin-bottom: 12px;
+            font-size: 0.93rem;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #ffffff;
+        }
+
+        code {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            background-color: var(--code-bg);
+            color: var(--accent-emerald);
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            border: 1px solid #1e293b;
+            word-break: break-all;
+        }
+
+        .code-block {
+            background-color: var(--code-bg);
+            border: 1px solid var(--card-border);
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-family: "SFMono-Regular", Consolas, monospace;
+            font-size: 0.82rem;
+            color: var(--accent-emerald);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin: 10px 0 14px 0;
+        }
+
+        /* Responsive Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        @media (min-width: 720px) {
+            .grid-2 {
+                grid-template-columns: 1fr 1fr;
+                gap: 18px;
+            }
+        }
+
+        .sub-box {
+            background: rgba(11, 17, 32, 0.55);
+            border: 1px solid var(--card-border);
+            padding: 14px 15px;
+            border-radius: 8px;
+        }
+
+        .sub-box h3 {
+            margin-top: 0;
+        }
+
+        /* Responsive Table */
+        .forensic-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 0.9rem;
+        }
+
+        .forensic-table th, .forensic-table td {
+            border: 1px solid var(--card-border);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .forensic-table th {
+            background-color: rgba(11, 17, 32, 0.85);
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        @media (max-width: 680px) {
+            .forensic-table thead {
+                display: none;
+            }
+            .forensic-table, .forensic-table tbody, .forensic-table tr, .forensic-table td {
+                display: block;
+                width: 100%;
+            }
+            .forensic-table tr {
+                background: rgba(11, 17, 32, 0.55);
+                border: 1px solid var(--card-border);
+                border-radius: 8px;
+                margin-bottom: 12px;
+                padding: 12px;
+            }
+            .forensic-table td {
+                border: none;
+                padding: 6px 0;
+            }
+            .forensic-table td::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.75rem;
+                font-weight: 700;
+                color: var(--accent-blue);
+                text-transform: uppercase;
+                margin-bottom: 2px;
+            }
+            .forensic-table td:first-child {
+                border-bottom: 1px solid var(--card-border);
+                padding-bottom: 8px;
+                margin-bottom: 6px;
+                font-size: 1rem;
+                color: var(--accent-amber);
+            }
+            .forensic-table td:first-child::before {
+                display: none;
+            }
+        }
+
+        /* Quote Block */
+        blockquote {
+            background: rgba(11, 17, 32, 0.65);
+            border-left: 3px solid var(--accent-amber);
+            padding: 12px 14px;
+            margin: 12px 0;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Metric Cards */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        @media (min-width: 640px) {
+            .metrics-row {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .metric-card {
+            background: rgba(11, 17, 32, 0.7);
+            border: 1px solid var(--card-border);
+            padding: 14px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .metric-val {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin: 4px 0;
+        }
+
+        .val-red { color: var(--accent-red); }
+        .val-amber { color: var(--accent-amber); }
+        .val-emerald { color: var(--accent-emerald); }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Timeline */
+        .timeline {
+            border-left: 2px solid var(--accent-blue);
+            margin-left: 8px;
+            padding-left: 16px;
+            margin-top: 14px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -23px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-blue);
+            border-radius: 50%;
+            border: 2px solid var(--bg-dark);
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--accent-amber);
+            font-size: 0.92rem;
+            margin-bottom: 2px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 30px;
+            padding-top: 18px;
+            border-top: 1px solid var(--card-border);
+        }
+    
+/* V7: Progressive-enhancement-free multilingual switching. */
+.lang-choice {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+.lang-switcher label.lang-btn {
+    display: inline-block;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    white-space: nowrap;
+}
+/* Chinese is the default; switching languages is entirely CSS powered. */
+.i18n-zh { display: inline; }
+.i18n-ja, .i18n-en { display: none; }
+#lang-ja:checked ~ .container .i18n-zh,
+#lang-en:checked ~ .container .i18n-zh { display: none; }
+#lang-ja:checked ~ .container .i18n-ja,
+#lang-en:checked ~ .container .i18n-en { display: inline; }
+#lang-zh:checked ~ .container .lang-switcher label[for="lang-zh"],
+#lang-ja:checked ~ .container .lang-switcher label[for="lang-ja"],
+#lang-en:checked ~ .container .lang-switcher label[for="lang-en"] {
+    background: var(--accent-blue);
+    color: #0b1120;
+}
+#lang-zh:focus-visible ~ .container .lang-switcher label[for="lang-zh"],
+#lang-ja:focus-visible ~ .container .lang-switcher label[for="lang-ja"],
+#lang-en:focus-visible ~ .container .lang-switcher label[for="lang-en"] {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+}
+@media (max-width: 680px) {
+    .forensic-table td::before { content: attr(data-label-zh); }
+    #lang-ja:checked ~ .container .forensic-table td::before { content: attr(data-label-ja); }
+    #lang-en:checked ~ .container .forensic-table td::before { content: attr(data-label-en); }
+}
+
+body{line-height:1.85} .container{max-width:960px} .hero{position:relative; overflow:hidden; padding:clamp(24px,6vw,60px) clamp(18px,4vw,40px); background:radial-gradient(ellipse at top right,#173453 0%,transparent 65%),var(--card-bg);border:1px solid var(--card-border);border-bottom:2px solid var(--accent-blue);border-radius:14px} .hero h1{font-size:clamp(2.1rem,7vw,4.1rem);letter-spacing:-.035em;line-height:1.16; margin:18px 0 8px} .hero .subtitle{font-size:clamp(.95rem,2vw,1.15rem);max-width:680px;line-height:1.8} .eyebrow{font-size:.72rem;letter-spacing:.12em;font-weight:800;color:var(--accent-amber);margin-bottom:8px} .section-card p{font-size:1rem;line-height:1.9;margin:0 0 17px} .section-card h2{font-size:clamp(1.25rem,3.5vw,1.65rem);line-height:1.45; margin-bottom:20px} .section-card h3{font-size:1.04rem;margin:20px 0 10px} .section-card blockquote{font-size:1.08rem;line-height:1.85;padding:18px;margin:22px 0} .reflection{padding:16px 18px;border:1px solid #5c4d2c;border-radius:9px;background:#211f20;margin-top:24px} .reflection p{margin:0;font-size:.95rem} .top-toolbar{flex-wrap:wrap;gap:8px;top:0} .quick-nav{min-width:0;flex:1 1 100%;order:2} .lang-switcher{order:1;margin-left:auto} .brand{order:0;font-size:.73rem;letter-spacing:.12em;font-weight:800;color:var(--text-muted)} .section-card{scroll-margin-top:110px} .bar-chart{margin:20px 0;display:grid;gap:12px} .bar-row{display:grid;grid-template-columns:54px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:.83rem} .bar-row strong{text-align:right;font-variant-numeric:tabular-nums} .track{height:16px;background:var(--code-bg);border-radius:3px;overflow:hidden} .fill{height:100%;background:linear-gradient(90deg,#1671a5,var(--accent-blue));border-radius:3px} .formula{font-family:monospace;color:var(--accent-emerald);text-align:center;padding:12px;margin:12px 0;background:var(--code-bg);border-radius:8px} .audit{display:grid;gap:8px;margin:18px 0} .check{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--card-border);border-radius:8px;padding:12px;background:var(--bg-dark);cursor:pointer} .check input{flex:0 0 auto;width:20px;height:20px;margin-top:4px;accent-color:var(--accent-blue)} .check:has(input:checked){border-color:var(--accent-emerald)} .check span{min-width:0} .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0} .toc a{display:block;color:var(--text-main);text-decoration:none;border:1px solid var(--card-border);border-radius:8px;padding:10px 12px;background:var(--bg-dark);font-size:.88rem;line-height:1.5} .toc a:hover,.toc a:focus-visible{border-color:var(--accent-blue)} .note{color:var(--text-muted);font-size:.84rem!important} .forensic-table{margin:18px 0} @media(max-width:480px){.toc{grid-template-columns:1fr}.hero h1{font-size:2.1rem}.hero{padding:24px 17px}.section-card{padding:18px 16px}.section-card p{font-size:.98rem}} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}} @media print{body{background:white;color:black;padding:0}.top-toolbar{display:none}.section-card,.hero,.sub-box,.reflection,.check,.toc a{background:white;color:black;box-shadow:none;border:1px solid #aaa;break-inside:auto}.hero h1,strong,.section-card h2,.section-card h3,.eyebrow,.subtitle,.note{color:black!important}blockquote{background:white;color:black}.container{max-width:100%}}
+</style></head><body><input aria-label="English" class="lang-choice" id="lang-en" name="report-language" type="radio"><input aria-label="日本語" class="lang-choice" id="lang-ja" name="report-language" type="radio"><input aria-label="中文" class="lang-choice" id="lang-zh" name="report-language" type="radio" checked><main class="container"><div class="top-toolbar"><span class="brand">UNIXSHELL / EDITORIAL</span><nav class="quick-nav" aria-label="Contents"><a class="nav-pill" href="#opening"><span class="i18n-zh" lang="zh-CN">01 / 三十岁，不是迟了</span><span class="i18n-ja" lang="ja">01 / 30歳は遅くない</span><span class="i18n-en" lang="en">01 / Thirty is not too late</span></a><a class="nav-pill" href="#time"><span class="i18n-zh" lang="zh-CN">02 / 时间不是金钱，而是不可再生的资源</span><span class="i18n-ja" lang="ja">02 / 時間は再生できない資源</span><span class="i18n-en" lang="en">02 / Time is a nonrenewable resource</span></a><a class="nav-pill" href="#delay"><span class="i18n-zh" lang="zh-CN">03 / 为什么正确的事，早期看起来没有用</span><span class="i18n-ja" lang="ja">03 / 正しい行動が初めは報われない理由</span><span class="i18n-en" lang="en">03 / Why good choices initially seem pointless</span></a><a class="nav-pill" href="#capital"><span class="i18n-zh" lang="zh-CN">04 / 人生的六种本金</span><span class="i18n-ja" lang="ja">04 / 人生の六つの資本</span><span class="i18n-en" lang="en">04 / Six forms of life capital</span></a><a class="nav-pill" href="#compound"><span class="i18n-zh" lang="zh-CN">05 / 复利的本质不是暴富</span><span class="i18n-ja" lang="ja">05 / 複利の本質は一攫千金ではない</span><span class="i18n-en" lang="en">05 / Compounding is not a shortcut to riches</span></a><a class="nav-pill" href="#risk"><span class="i18n-zh" lang="zh-CN">06 / 先不出局，再谈增长</span><span class="i18n-ja" lang="ja">06 / 成長の前に退場を避ける</span><span class="i18n-en" lang="en">06 / Survival before growth</span></a><a class="nav-pill" href="#health"><span class="i18n-zh" lang="zh-CN">07 / 健康是所有计划的承载条件</span><span class="i18n-ja" lang="ja">07 / 健康は計画を支える土台</span><span class="i18n-en" lang="en">07 / Health supports every plan</span></a><a class="nav-pill" href="#learning"><span class="i18n-zh" lang="zh-CN">08 / 真正的学习，是改变判断与行动</span><span class="i18n-ja" lang="ja">08 / 学習とは判断と行動を変えること</span><span class="i18n-en" lang="en">08 / Real learning changes judgment and action</span></a><a class="nav-pill" href="#relationships"><span class="i18n-zh" lang="zh-CN">09 / 有些事情不能推迟到退休以后</span><span class="i18n-ja" lang="ja">09 / 退職後まで先送りできないこと</span><span class="i18n-en" lang="en">09 / Some things cannot wait until retirement</span></a><a class="nav-pill" href="#system"><span class="i18n-zh" lang="zh-CN">10 / 设计一套能持续三十年的系统</span><span class="i18n-ja" lang="ja">10 / 30年続けられる仕組みを作る</span><span class="i18n-en" lang="en">10 / Build a system that can last thirty years</span></a><a class="nav-pill" href="#review"><span class="i18n-zh" lang="zh-CN">11 / 人生审计：从今天开始</span><span class="i18n-ja" lang="ja">11 / 人生の棚卸し：今日から</span><span class="i18n-en" lang="en">11 / A life audit: start today</span></a><a class="nav-pill" href="#closing"><span class="i18n-zh" lang="zh-CN">12 / 写给六十岁的自己</span><span class="i18n-ja" lang="ja">12 / 60歳の自分へ</span><span class="i18n-en" lang="en">12 / A letter to your sixty-year-old self</span></a></nav><div class="lang-switcher"><label class="lang-btn" for="lang-zh">中文</label><label class="lang-btn" for="lang-ja">日本語</label><label class="lang-btn" for="lang-en">EN</label></div></div><header class="hero"><div class="eyebrow"><span class="i18n-zh" lang="zh-CN">思想与人生 · 长期主义专题  /  001</span><span class="i18n-ja" lang="ja">思想と人生・長期思考  /  001</span><span class="i18n-en" lang="en">LIFE &amp; THOUGHT · LONG-TERM THINKING  /  001</span></div><h1><span class="i18n-zh" lang="zh-CN">送给三十岁的你</span><span class="i18n-ja" lang="ja">30歳のあなたへ</span><span class="i18n-en" lang="en">To You at Thirty</span></h1><div class="subtitle"><span class="i18n-zh" lang="zh-CN">在时间、健康、财富与选择之间，建立一套值得持续三十年的人生系统。</span><span class="i18n-ja" lang="ja">時間、健康、資産、選択の間で、30年続ける価値のある人生の仕組みを築く。</span><span class="i18n-en" lang="en">Build a life system worth sustaining for thirty years, across time, health, wealth and choice.</span></div><blockquote><span class="i18n-zh" lang="zh-CN">把时间投入真正值得的事情。</span><span class="i18n-ja" lang="ja">本当に価値のあることに時間を使おう。</span><span class="i18n-en" lang="en">Invest your time in what truly matters.</span></blockquote></header><section class="section-card"><h2><span class="i18n-zh" lang="zh-CN">阅读导引</span><span class="i18n-ja" lang="ja">読み方</span><span class="i18n-en" lang="en">Reading guide</span></h2><p><span class="i18n-zh" lang="zh-CN">这不是一篇要求你加速成功的文章，而是一份帮助你审视生活结构的思想专题。建议慢慢阅读，每章留出一点时间回答问题；不需要一次读完。</span><span class="i18n-ja" lang="ja">これは成功を急がせる文章ではなく、生活の構造を見直すための特集だ。各章の問いに少し時間を使い、ゆっくり読んでほしい。一度に読み切る必要はない。</span><span class="i18n-en" lang="en">This is not a call to accelerate success. It is an essay for examining the structure of your life. Read slowly, leave time for each reflection, and do not feel obliged to finish in one sitting.</span></p><div class="toc"><a href="#opening"><span class="i18n-zh" lang="zh-CN">01 / 三十岁，不是迟了</span><span class="i18n-ja" lang="ja">01 / 30歳は遅くない</span><span class="i18n-en" lang="en">01 / Thirty is not too late</span></a><a href="#time"><span class="i18n-zh" lang="zh-CN">02 / 时间不是金钱，而是不可再生的资源</span><span class="i18n-ja" lang="ja">02 / 時間は再生できない資源</span><span class="i18n-en" lang="en">02 / Time is a nonrenewable resource</span></a><a href="#delay"><span class="i18n-zh" lang="zh-CN">03 / 为什么正确的事，早期看起来没有用</span><span class="i18n-ja" lang="ja">03 / 正しい行動が初めは報われない理由</span><span class="i18n-en" lang="en">03 / Why good choices initially seem pointless</span></a><a href="#capital"><span class="i18n-zh" lang="zh-CN">04 / 人生的六种本金</span><span class="i18n-ja" lang="ja">04 / 人生の六つの資本</span><span class="i18n-en" lang="en">04 / Six forms of life capital</span></a><a href="#compound"><span class="i18n-zh" lang="zh-CN">05 / 复利的本质不是暴富</span><span class="i18n-ja" lang="ja">05 / 複利の本質は一攫千金ではない</span><span class="i18n-en" lang="en">05 / Compounding is not a shortcut to riches</span></a><a href="#risk"><span class="i18n-zh" lang="zh-CN">06 / 先不出局，再谈增长</span><span class="i18n-ja" lang="ja">06 / 成長の前に退場を避ける</span><span class="i18n-en" lang="en">06 / Survival before growth</span></a><a href="#health"><span class="i18n-zh" lang="zh-CN">07 / 健康是所有计划的承载条件</span><span class="i18n-ja" lang="ja">07 / 健康は計画を支える土台</span><span class="i18n-en" lang="en">07 / Health supports every plan</span></a><a href="#learning"><span class="i18n-zh" lang="zh-CN">08 / 真正的学习，是改变判断与行动</span><span class="i18n-ja" lang="ja">08 / 学習とは判断と行動を変えること</span><span class="i18n-en" lang="en">08 / Real learning changes judgment and action</span></a><a href="#relationships"><span class="i18n-zh" lang="zh-CN">09 / 有些事情不能推迟到退休以后</span><span class="i18n-ja" lang="ja">09 / 退職後まで先送りできないこと</span><span class="i18n-en" lang="en">09 / Some things cannot wait until retirement</span></a><a href="#system"><span class="i18n-zh" lang="zh-CN">10 / 设计一套能持续三十年的系统</span><span class="i18n-ja" lang="ja">10 / 30年続けられる仕組みを作る</span><span class="i18n-en" lang="en">10 / Build a system that can last thirty years</span></a><a href="#review"><span class="i18n-zh" lang="zh-CN">11 / 人生审计：从今天开始</span><span class="i18n-ja" lang="ja">11 / 人生の棚卸し：今日から</span><span class="i18n-en" lang="en">11 / A life audit: start today</span></a><a href="#closing"><span class="i18n-zh" lang="zh-CN">12 / 写给六十岁的自己</span><span class="i18n-ja" lang="ja">12 / 60歳の自分へ</span><span class="i18n-en" lang="en">12 / A letter to your sixty-year-old self</span></a></div></section><section class="section-card" id="opening"><h2><span class="i18n-zh" lang="zh-CN">01 / 三十岁，不是迟了</span><span class="i18n-ja" lang="ja">01 / 30歳は遅くない</span><span class="i18n-en" lang="en">01 / Thirty is not too late</span></h2><p><span class="i18n-zh" lang="zh-CN">如果你现在三十岁，银行卡里没多少钱，工作谈不上热爱，未来也看不太清楚。每天忙到很晚，却总觉得人生没有真正向前。你或许以为自己缺少一次机会，实际上，更值得追问的是：过去的忙碌究竟留下了什么？</span><span class="i18n-ja" lang="ja">30歳になっても貯金は少なく、仕事に情熱を持てず、将来も見通せない。毎日遅くまで忙しいのに、人生が前に進んでいない気がする。足りないのは一度のチャンスだと思うかもしれない。しかし問うべきは、これまでの忙しさが何を残したかだ。</span><span class="i18n-en" lang="en">Suppose you are thirty, with little savings, a job you do not love and an uncertain future. You work late every day, yet feel no real progress. You may think you lack a single opportunity. A better question is what all that effort has actually left behind.</span></p><p><span class="i18n-zh" lang="zh-CN">三十岁不是统一的截止日期。有人背负债务，有人照顾孩子或父母，有人正在走出疾病或失业。起点并不公平，也不是所有困难都能靠自律解决。我们要研究的不是如何在三十岁赢过别人，而是如何在现实约束之内，为未来增加选择。</span><span class="i18n-ja" lang="ja">30歳は共通の締切ではない。借金、育児、介護、病気、失業など、置かれた状況は人によって違う。すべてが自律で解決するわけではない。ここで考えるのは、他人に勝つ方法ではなく、現実の制約の中で将来の選択肢を増やす方法だ。</span><span class="i18n-en" lang="en">Thirty is not a universal deadline. Debt, caregiving, illness and unemployment create very different starting points. Discipline cannot solve every problem. The subject here is not beating others by thirty, but expanding future options within real constraints.</span></p><blockquote><span class="i18n-zh" lang="zh-CN">人生的关键问题，不只是今天得到了什么，而是今天的行为正在把你变成什么样的人。</span><span class="i18n-ja" lang="ja">大切なのは今日何を得たかだけでなく、今日の行動が自分をどんな人間にしているかだ。</span><span class="i18n-en" lang="en">The central question is not only what you gained today, but who your actions are turning you into.</span></blockquote><div class="reflection"><div class="eyebrow"><span class="i18n-zh" lang="zh-CN">停下来想一想</span><span class="i18n-ja" lang="ja">考えてみよう</span><span class="i18n-en" lang="en">PAUSE &amp; REFLECT</span></div><p><span class="i18n-zh" lang="zh-CN">如果未来十年完全复制你过去十二个月的生活方式，你愿意接受那个结果吗？哪些事情值得保留，哪些必须改变？</span><span class="i18n-ja" lang="ja">この一年の生活を今後10年間繰り返したら、その結果を受け入れられるだろうか。何を残し、何を変えるべきか。</span><span class="i18n-en" lang="en">If the next ten years repeated your last twelve months, would you accept the result? What should stay, and what must change?</span></p></div></section><section class="section-card" id="time"><h2><span class="i18n-zh" lang="zh-CN">02 / 时间不是金钱，而是不可再生的资源</span><span class="i18n-ja" lang="ja">02 / 時間は再生できない資源</span><span class="i18n-en" lang="en">02 / Time is a nonrenewable resource</span></h2><p><span class="i18n-zh" lang="zh-CN">年轻时最容易误判的，不是钱的价值，而是未来的长度。二十多岁时，一晚熬夜、一次冲动消费、一个周末的无所事事似乎都无关紧要。真正的问题不是偶尔放松，而是无意识的重复：当一种选择成为默认行为，它就开始塑造你的人生轨迹。</span><span class="i18n-ja" lang="ja">若い頃に見誤りやすいのは、お金の価値よりも未来の長さだ。一晩の夜更かし、一度の衝動買い、何もしない週末は小さなことに見える。問題は休息そのものではなく、無意識の反復だ。選択が習慣になると人生の軌道を形作る。</span><span class="i18n-en" lang="en">When young, we often misjudge the length of the future more than the value of money. One late night, impulsive purchase or idle weekend seems insignificant. The problem is not occasional rest, but unconscious repetition: once a choice becomes the default, it shapes your trajectory.</span></p><p><span class="i18n-zh" lang="zh-CN">同样的一小时，可以用来恢复体力、陪孩子说话、学习一项技能，也可以用来工作或娱乐。没有一种用途永远正确。机会成本意味着选择一件事，就暂时放弃其他用途；因此不能只问这件事有没有收益，还要问它挤掉了什么。</span><span class="i18n-ja" lang="ja">同じ1時間でも、休息、子どもとの会話、技能の習得、仕事、娯楽に使える。常に正しい用途はない。機会費用とは、ある選択が他の選択を一時的に排除することだ。利益だけでなく、何を押し出したかも問いたい。</span><span class="i18n-en" lang="en">An hour can restore energy, connect you with a child, build a skill, earn income or provide recreation. No use is always correct. Opportunity cost means choosing one use displaces another. Ask not only what it yields, but what it crowds out.</span></p><h3><span class="i18n-zh" lang="zh-CN">忙碌不等于积累</span><span class="i18n-ja" lang="ja">忙しさは蓄積と同じではない</span><span class="i18n-en" lang="en">Busyness is not accumulation</span></h3><p><span class="i18n-zh" lang="zh-CN">一份重复十年的工作，有可能带来十年经验，也可能只是同一年经验重复十次。区别在于是否持续学习、接受反馈、承担更复杂的责任，并留下可迁移的能力。休息同样可能是高价值投入：它恢复判断力，而非浪费时间。</span><span class="i18n-ja" lang="ja">同じ仕事を10年続けても、10年分の経験になる場合と、1年の経験を10回繰り返す場合がある。違いは学習、フィードバック、より複雑な責任、持ち運べる技能にある。休息も判断力を回復する価値ある投資になり得る。</span><span class="i18n-en" lang="en">Ten years at a job may produce ten years of experience or one year repeated ten times. The difference is learning, feedback, harder responsibilities and transferable skill. Rest can also be a valuable investment because it restores judgment.</span></p><div class="reflection"><div class="eyebrow"><span class="i18n-zh" lang="zh-CN">停下来想一想</span><span class="i18n-ja" lang="ja">考えてみよう</span><span class="i18n-en" lang="en">PAUSE &amp; REFLECT</span></div><p><span class="i18n-zh" lang="zh-CN">回顾上周：哪三小时真正创造了长期价值？哪三小时只是被惯性消耗？你是否把必要的休息也错误地视为浪费？</span><span class="i18n-ja" lang="ja">先週を振り返り、長期的価値を生んだ3時間と惰性で消費した3時間を挙げよう。必要な休息まで無駄と見なしていないか。</span><span class="i18n-en" lang="en">Review last week: which three hours created lasting value, and which three disappeared into inertia? Have you wrongly treated necessary rest as waste?</span></p></div></section><section class="section-card" id="delay"><h2><span class="i18n-zh" lang="zh-CN">03 / 为什么正确的事，早期看起来没有用</span><span class="i18n-ja" lang="ja">03 / 正しい行動が初めは報われない理由</span><span class="i18n-en" lang="en">03 / Why good choices initially seem pointless</span></h2><p><span class="i18n-zh" lang="zh-CN">人容易被即时反馈吸引。消费立刻带来快乐，短线盈利立刻带来兴奋；运动、阅读、储蓄和学习则常常没有显著的即时成果。问题在于，结果的出现速度与行为的长期价值不是同一个变量。</span><span class="i18n-ja" lang="ja">人は即時の反応に引かれやすい。消費はすぐ喜びを、短期売買の利益は興奮をもたらす。一方、運動、読書、貯蓄、学習にはすぐ目立つ成果が出ないことも多い。結果が現れる速さと長期的価値は別の変数だ。</span><span class="i18n-en" lang="en">Immediate feedback is attractive. Spending brings quick pleasure and a trading gain quick excitement; exercise, reading, saving and learning often show little immediate progress. The speed of feedback and the long-term value of an action are different variables.</span></p><p><span class="i18n-zh" lang="zh-CN">错误的行为也可能有延迟成本。透支信用、忽视身体、拖延沟通，最初可能没有任何严重后果。等到负担集中显现时，修复成本往往比预防更高。相反，正确行为不一定马上有效，也不意味着只要坚持就一定正确；我们必须观察反馈，并在证据变化时修正方法。</span><span class="i18n-ja" lang="ja">誤った行動にも遅れて現れる費用がある。信用の使い過ぎ、健康の軽視、対話の先送りは初めは重大な結果を生まないかもしれない。負担が表面化すると修復費用が予防より大きくなることがある。一方、継続だけで正しさが保証されるわけではない。反応を見て方法を修正する必要がある。</span><span class="i18n-en" lang="en">Bad choices can carry delayed costs: overusing credit, neglecting health or postponing a difficult conversation may seem harmless at first. Repair can later cost more than prevention. Conversely, persistence alone does not prove a method is sound. Monitor feedback and revise when evidence changes.</span></p><blockquote><span class="i18n-zh" lang="zh-CN">不要把暂时没有后果，误认为没有风险；也不要把暂时没有成果，误认为没有价值。</span><span class="i18n-ja" lang="ja">今は悪い結果がないことを安全と誤解せず、今は成果がないことを無価値と誤解しない。</span><span class="i18n-en" lang="en">Do not confuse an absence of immediate consequences with safety, or an absence of immediate results with worthlessness.</span></blockquote><div class="reflection"><div class="eyebrow"><span class="i18n-zh" lang="zh-CN">停下来想一想</span><span class="i18n-ja" lang="ja">考えてみよう</span><span class="i18n-en" lang="en">PAUSE &amp; REFLECT</span></div><p><span class="i18n-zh" lang="zh-CN">你正在坚持什么事情，却没有设定任何检验标准？如果一年后仍无改善，怎样判断是时间不够，还是方法有问题？</span><span class="i18n-ja" lang="ja">検証基準なしに続けていることは何か。1年後も改善がなければ、時間不足と方法の誤りをどう区別するか。</span><span class="i18n-en" lang="en">What are you persisting at without any test of progress? If nothing improves in a year, how will you distinguish insufficient time from a flawed method?</span></p></div></section><section class="section-card" id="capital"><h2><span class="i18n-zh" lang="zh-CN">04 / 人生的六种本金</span><span class="i18n-ja" lang="ja">04 / 人生の六つの資本</span><span class="i18n-en" lang="en">04 / Six forms of life capital</span></h2><p><span class="i18n-zh" lang="zh-CN">银行账户只显示财富的一部分。一个人的生活能力还取决于健康、认知、职业技能、信用与关系。这里把这些称为“本金”，是为了看清积累与消耗，并非给人或亲情标价。</span><span class="i18n-ja" lang="ja">銀行口座は資産の一部しか示さない。生活を支える力は健康、認知、職業技能、信用、人間関係にも依存する。これらを資本と呼ぶのは蓄積と消耗を理解するためであり、人や愛情に値段を付けるためではない。</span><span class="i18n-en" lang="en">A bank account shows only one part of wealth. Life also depends on health, understanding, practical skill, trust and relationships. Calling them capital is a way to examine accumulation and depletion, not to put a price on people or love.</span></p><table class="forensic-table"><thead><tr><th scope="col"><span class="i18n-zh" lang="zh-CN">本金</span><span class="i18n-ja" lang="ja">資本</span><span class="i18n-en" lang="en">Capital</span></th><th scope="col"><span class="i18n-zh" lang="zh-CN">积累路径</span><span class="i18n-ja" lang="ja">蓄積</span><span class="i18n-en" lang="en">Build</span></th><th scope="col"><span class="i18n-zh" lang="zh-CN">消耗路径</span><span class="i18n-ja" lang="ja">消耗</span><span class="i18n-en" lang="en">Deplete</span></th></tr></thead><tbody><tr><td data-label-zh="本金" data-label-ja="資本" data-label-en="Capital"><span class="i18n-zh" lang="zh-CN">身体</span><span class="i18n-ja" lang="ja">健康</span><span class="i18n-en" lang="en">Health</span></td><td data-label-zh="积累路径" data-label-ja="蓄積" data-label-en="Build"><span class="i18n-zh" lang="zh-CN">睡眠、恢复、适当运动</span><span class="i18n-ja" lang="ja">睡眠・回復・適切な運動</span><span class="i18n-en" lang="en">Sleep, recovery, suitable exercise</span></td><td data-label-zh="消耗路径" data-label-ja="消耗" data-label-en="Deplete"><span class="i18n-zh" lang="zh-CN">长期透支、忽视症状</span><span class="i18n-ja" lang="ja">慢性的な無理・症状の放置</span><span class="i18n-en" lang="en">Chronic strain, ignored symptoms</span></td></tr><tr><td data-label-zh="本金" data-label-ja="資本" data-label-en="Capital"><span class="i18n-zh" lang="zh-CN">财富</span><span class="i18n-ja" lang="ja">資産</span><span class="i18n-en" lang="en">Wealth</span></td><td data-label-zh="积累路径" data-label-ja="蓄積" data-label-en="Build"><span class="i18n-zh" lang="zh-CN">现金缓冲、合理支出、分散风险</span><span class="i18n-ja" lang="ja">現金余力・適切な支出・リスク分散</span><span class="i18n-en" lang="en">Cash buffer, thoughtful spending, diversification</span></td><td data-label-zh="消耗路径" data-label-ja="消耗" data-label-en="Deplete"><span class="i18n-zh" lang="zh-CN">高成本债务、过度杠杆</span><span class="i18n-ja" lang="ja">高金利負債・過剰なレバレッジ</span><span class="i18n-en" lang="en">Expensive debt, excessive leverage</span></td></tr><tr><td data-label-zh="本金" data-label-ja="資本" data-label-en="Capital"><span class="i18n-zh" lang="zh-CN">认知</span><span class="i18n-ja" lang="ja">認知</span><span class="i18n-en" lang="en">Understanding</span></td><td data-label-zh="积累路径" data-label-ja="蓄積" data-label-en="Build"><span class="i18n-zh" lang="zh-CN">阅读、检验、修正观点</span><span class="i18n-ja" lang="ja">読書・検証・考えの修正</span><span class="i18n-en" lang="en">Reading, testing, revising beliefs</span></td><td data-label-zh="消耗路径" data-label-ja="消耗" data-label-en="Deplete"><span class="i18n-zh" lang="zh-CN">偏见、信息依赖、拒绝反馈</span><span class="i18n-ja" lang="ja">偏見・情報への依存・反応の拒絶</span><span class="i18n-en" lang="en">Bias, information dependence, rejecting feedback</span></td></tr><tr><td data-label-zh="本金" data-label-ja="資本" data-label-en="Capital"><span class="i18n-zh" lang="zh-CN">能力</span><span class="i18n-ja" lang="ja">技能</span><span class="i18n-en" lang="en">Skill</span></td><td data-label-zh="积累路径" data-label-ja="蓄積" data-label-en="Build"><span class="i18n-zh" lang="zh-CN">实践、反馈、可迁移技能</span><span class="i18n-ja" lang="ja">実践・反応・持ち運べる技能</span><span class="i18n-en" lang="en">Practice, feedback, transferable skills</span></td><td data-label-zh="消耗路径" data-label-ja="消耗" data-label-en="Deplete"><span class="i18n-zh" lang="zh-CN">机械重复、能力老化</span><span class="i18n-ja" lang="ja">機械的反復・技能の陳腐化</span><span class="i18n-en" lang="en">Mechanical repetition, obsolescence</span></td></tr><tr><td data-label-zh="本金" data-label-ja="資本" data-label-en="Capital"><span class="i18n-zh" lang="zh-CN">信用</span><span class="i18n-ja" lang="ja">信用</span><span class="i18n-en" lang="en">Trust</span></td><td data-label-zh="积累路径" data-label-ja="蓄積" data-label-en="Build"><span class="i18n-zh" lang="zh-CN">守约、坦诚、责任</span><span class="i18n-ja" lang="ja">約束・誠実さ・責任</span><span class="i18n-en" lang="en">Promises, honesty, responsibility</span></td><td data-label-zh="消耗路径" data-label-ja="消耗" data-label-en="Deplete"><span class="i18n-zh" lang="zh-CN">失信、欺骗、逃避责任</span><span class="i18n-ja" lang="ja">不誠実・欺瞞・責任回避</span><span class="i18n-en" lang="en">Broken promises, deception, evasion</span></td></tr><tr><td data-label-zh="本金" data-label-ja="資本" data-label-en="Capital"><span class="i18n-zh" lang="zh-CN">关系</span><span class="i18n-ja" lang="ja">関係</span><span class="i18n-en" lang="en">Relationships</span></td><td data-label-zh="积累路径" data-label-ja="蓄積" data-label-en="Build"><span class="i18n-zh" lang="zh-CN">陪伴、倾听、相互支持</span><span class="i18n-ja" lang="ja">共に過ごす・傾聴・支え合い</span><span class="i18n-en" lang="en">Presence, listening, mutual support</span></td><td data-label-zh="消耗路径" data-label-ja="消耗" data-label-en="Deplete"><span class="i18n-zh" lang="zh-CN">冷漠、忽略、长期冲突</span><span class="i18n-ja" lang="ja">無関心・放置・長期の対立</span><span class="i18n-en" lang="en">Indifference, neglect, prolonged conflict</span></td></tr></tbody></table><p><span class="i18n-zh" lang="zh-CN">这些资本相互依赖：健康支撑工作和学习，能力帮助创造收入，收入提供缓冲，关系给予支持，信用降低合作成本。但它们不能完全互相替代。再多的钱也不能保证恢复失去的健康或信任。</span><span class="i18n-ja" lang="ja">資本同士は支え合う。健康は仕事と学習を、技能は収入を、収入は余裕を、人間関係は支援を、信用は協力を支える。ただし完全に代替できるわけではない。お金があっても失った健康や信頼を取り戻せる保証はない。</span><span class="i18n-en" lang="en">These forms reinforce one another: health supports work and learning; skills enable income; money provides a buffer; relationships offer support; trust facilitates cooperation. Yet they are not fully interchangeable. Money cannot guarantee restored health or trust.</span></p><div class="reflection"><div class="eyebrow"><span class="i18n-zh" lang="zh-CN">停下来想一想</span><span class="i18n-ja" lang="ja">考えてみよう</span><span class="i18n-en" lang="en">PAUSE &amp; REFLECT</span></div><p><span class="i18n-zh" lang="zh-CN">哪一种本金正在被你用来补贴另一种？例如用睡眠换收入、用家庭时间换工作成绩。这样的交换有终止条件吗？</span><span class="i18n-ja" lang="ja">どの資本を別の資本のために削っているか。睡眠と収入、家族の時間と仕事の成果など。その交換に終了条件はあるか。</span><span class="i18n-en" lang="en">Which form of capital are you spending to subsidize another—sleep for income, or family time for performance? Is there an endpoint to that trade?</span></p></div></section><section class="section-card" id="compound"><h2><span class="i18n-zh" lang="zh-CN">05 / 复利的本质不是暴富</span><span class="i18n-ja" lang="ja">05 / 複利の本質は一攫千金ではない</span><span class="i18n-en" lang="en">05 / Compounding is not a shortcut to riches</span></h2><p><span class="i18n-zh" lang="zh-CN">金融复利需要本金、可再投入的收益、时间，以及避免永久性损失的能力。在固定收益率的纯数学模型中，收益进入下一期本金，后续增长便建立在先前积累之上。现实投资的收益率会变化，也可能为负。</span><span class="i18n-ja" lang="ja">金融の複利には元本、再投資できる収益、時間、恒久的損失を避ける力が必要だ。一定利回りの数学モデルでは収益が次期の元本に加わり、過去の蓄積が次の成長の土台になる。現実の投資収益率は変動し、マイナスにもなる。</span><span class="i18n-en" lang="en">Financial compounding requires principal, reinvestable returns, time and resilience against permanent loss. In a constant-return mathematical model, earnings become next period’s principal, so growth builds on prior accumulation. Actual investment returns vary and may be negative.</span></p><div class="sub-box"><h3><span class="i18n-zh" lang="zh-CN">相同本金，不同时间</span><span class="i18n-ja" lang="ja">同じ元本、異なる期間</span><span class="i18n-en" lang="en">Same principal, different horizons</span></h3><p><span class="i18n-zh" lang="zh-CN">纯数学示例：本金100，假设每年固定增长5%，收益全部再投入；不计税费、通胀与波动。</span><span class="i18n-ja" lang="ja">数学上の例：元本100、年率5％一定、全額再投資。税・手数料・インフレ・変動は考慮しない。</span><span class="i18n-en" lang="en">Mathematical illustration: principal 100, constant annual growth of 5%, fully reinvested; no taxes, fees, inflation or volatility.</span></p><div class="bar-chart"><div class="bar-row"><span><span class="i18n-zh" lang="zh-CN">0年</span><span class="i18n-ja" lang="ja">0年</span><span class="i18n-en" lang="en">0 yr</span></span><div class="track"><div class="fill" style="width:23.14%"></div></div><strong>100.0</strong></div><div class="bar-row"><span><span class="i18n-zh" lang="zh-CN">5年</span><span class="i18n-ja" lang="ja">5年</span><span class="i18n-en" lang="en">5 yr</span></span><div class="track"><div class="fill" style="width:29.53%"></div></div><strong>127.6</strong></div><div class="bar-row"><span><span class="i18n-zh" lang="zh-CN">10年</span><span class="i18n-ja" lang="ja">10年</span><span class="i18n-en" lang="en">10 yr</span></span><div class="track"><div class="fill" style="width:37.69%"></div></div><strong>162.9</strong></div><div class="bar-row"><span><span class="i18n-zh" lang="zh-CN">20年</span><span class="i18n-ja" lang="ja">20年</span><span class="i18n-en" lang="en">20 yr</span></span><div class="track"><div class="fill" style="width:61.39%"></div></div><strong>265.3</strong></div><div class="bar-row"><span><span class="i18n-zh" lang="zh-CN">30年</span><span class="i18n-ja" lang="ja">30年</span><span class="i18n-en" lang="en">30 yr</span></span><div class="track"><div class="fill" style="width:100.00%"></div></div><strong>432.2</strong></div></div><div class="formula">FV = PV × (1 + r)<sup>n</sup></div><p><span class="i18n-zh" lang="zh-CN">这是机制示意，不是投资回报预测。真实收益不保证为正，损失、税费和通胀会改变结果。</span><span class="i18n-ja" lang="ja">これは仕組みの説明であり投資予測ではない。実際の収益は保証されず、損失、税、手数料、インフレで変わる。</span><span class="i18n-en" lang="en">This illustrates the mechanism, not a forecast. Positive returns are not guaranteed; losses, fees, taxes and inflation affect outcomes.</span></p></div><p><span class="i18n-zh" lang="zh-CN">在非金融领域，“复利”是类比，不是精确公式。读书不会自动按固定百分比提高认知，运动也不会让健康无限指数增长。更真实的机制是：积累形成基础，基础改善下一次行动的能力；反馈和恢复决定这种循环能否持续。</span><span class="i18n-ja" lang="ja">金融以外での複利は比喩であって厳密な式ではない。読書が一定割合で認知を高めたり、運動が健康を無限に指数成長させたりするわけではない。蓄積が土台を作り、次の行動の質を高め、反応と回復が循環の持続を左右する。</span><span class="i18n-en" lang="en">Outside finance, compounding is an analogy, not an exact formula. Reading does not raise understanding at a fixed percentage, nor does exercise grow health exponentially forever. Accumulation builds a base for better actions; feedback and recovery determine whether the cycle continues.</span></p><p><span class="i18n-zh" lang="zh-CN">开始早有价值，但方向错误时，时间也会放大错误。高成本负债、反复投机、失去反馈的学习，都可能形成负向循环。因此长期主义的前提不是坚持，而是判断、试验、纠偏和生存。</span><span class="i18n-ja" lang="ja">早く始める価値はあるが、方向が誤っていれば時間は誤りも増幅する。高金利の負債、反復する投機、反応のない学習は悪循環を作り得る。長期思考の前提は継続そのものではなく、判断、試行、修正、生存だ。</span><span class="i18n-en" lang="en">Starting early helps, but time can amplify a wrong direction. Expensive debt, repeated speculation and learning without feedback can produce negative cycles. Long-term thinking requires judgment, experimentation, correction and survival—not mere persistence.</span></p><div class="reflection"><div class="eyebrow"><span class="i18n-zh" lang="zh-CN">停下来想一想</span><span class="i18n-ja" lang="ja">考えてみよう</span><span class="i18n-en" lang="en">PAUSE &amp; REFLECT</span></div><p><span class="i18n-zh" lang="zh-CN">你现在做的事情，是否让下一次行动更容易、更有效？如果停止投入一周，你留下的是可持续的成果，还是只有短暂的兴奋？</span><span class="i18n-ja" lang="ja">今の行動は次の行動を容易にし、質を高めるか。1週間休んだとき、持続する成果が残るか、それとも一時的な興奮だけか。</span><span class="i18n-en" lang="en">Does what you do today make your next action easier or better? If you stop for a week, what lasting result remains beyond a temporary thrill?</span></p></div></section><section class="section-card" id="risk"><h2><span class="i18n-zh" lang="zh-CN">06 / 先不出局，再谈增长</span><span class="i18n-ja" lang="ja">06 / 成長の前に退場を避ける</span><span class="i18n-en" lang="en">06 / Survival before growth</span></h2><p><span class="i18n-zh" lang="zh-CN">看到别人靠股票、黄金、外汇或创业翻身，容易把结果误认为方法。我们看到成功者的故事，却看不到使用相同方法而失败的人。这是幸存者偏差。一个人赚了很多钱，并不能证明他的风险决策合理；同样，短期亏损也不能单独证明决策错误。</span><span class="i18n-ja" lang="ja">株式、金、為替、起業で成功した人を見ると、結果を方法と混同しやすい。同じ方法で失敗した人は目に入りにくい。これが生存者バイアスだ。大きな利益はリスク判断の妥当性を証明せず、短期の損失だけで判断の誤りも証明できない。</span><span class="i18n-en" lang="en">When people succeed through stocks, gold, currencies or entrepreneurship, we easily confuse outcomes with methods. We see winners while missing those who used similar methods and failed. That is survivorship bias. A large gain does not prove sound risk management, and a short-term loss alone does not prove a bad decision.</span></p><p><span class="i18n-zh" lang="zh-CN">假设资金从100跌到50，要回到100就需要上涨100%，而不是50%。这说明损失和恢复并不对称。生活也是如此：失业、疾病、家庭危机不一定能够避免，但现金缓冲、保险安排、健康管理、技能储备和可靠的支持网络，可以帮助我们承受冲击。</span><span class="i18n-ja" lang="ja">資金が100から50に減れば、100に戻るには50％ではなく100％の上昇が必要だ。損失と回復は非対称である。失業、病気、家庭の危機は避けられないこともあるが、現金の余裕、保険、健康管理、技能、支援ネットワークは衝撃への耐性を高め得る。</span><span class="i18n-en" lang="en">If capital falls from 100 to 50, recovering to 100 requires a 100% gain, not 50%. Loss and recovery are asymmetric. Unemployment, illness and family crises cannot always be prevented, but cash buffers, appropriate insurance, health management, skills and reliable support can improve resilience.</span></p><p><span class="i18n-zh" lang="zh-CN">长期主义并不排斥创业或适度冒险。关键是区分可以承受失败的小实验与一次失败就足以破坏整个生活的赌注。不要把所有希望押在单一收入来源、单一资产或一次不可逆决定上。</span><span class="i18n-ja" lang="ja">長期思考は起業や適度な挑戦を否定しない。失敗しても立て直せる小さな実験と、一度の失敗で生活全体が壊れる賭けを区別することが重要だ。収入源、資産、取り返しのつかない判断の一つだけに希望を集中させない。</span><span class="i18n-en" lang="en">Long-term thinking does not reject entrepreneurship or measured risk. Distinguish small experiments you can recover from and bets that could destroy your entire life. Avoid staking every hope on one income source, one asset or one irreversible decision.</span></p><div class="reflection"><div class="eyebrow"><span class="i18n-zh" lang="zh-CN">停下来想一想</span><span class="i18n-ja" lang="ja">考えてみよう</span><span class="i18n-en" lang="en">PAUSE &amp; REFLECT</span></div><p><span class="i18n-zh" lang="zh-CN">如果收入突然中断三个月，你最先遇到的困难是什么？如果一次投资完全失败，会影响家庭的基本生活吗？</span><span class="i18n-ja" lang="ja">収入が突然3か月途絶えたら、最初に何に困るか。一つの投資が全損したら、家族の基本生活に影響するか。</span><span class="i18n-en" lang="en">If income stopped for three months, what would fail first? If one investment went to zero, would basic family needs be threatened?</span></p></div></section><section class="section-card" id="health"><h2><span class="i18n-zh" lang="zh-CN">07 / 健康是所有计划的承载条件</span><span class="i18n-ja" lang="ja">07 / 健康は計画を支える土台</span><span class="i18n-en" lang="en">07 / Health supports every plan</span></h2><p><span class="i18n-zh" lang="zh-CN">三十岁时，人常以未来的健康为代价换取今天的效率。疲劳、压力、久坐与不规律的生活可能逐渐积累负担。年龄并不是疾病的判决书，健康也受遗传、环境、工作与医疗条件影响。能管理的部分，值得尽早管理。</span><span class="i18n-ja" lang="ja">30歳頃には将来の健康を犠牲にして今の効率を得ようとしがちだ。疲労、ストレス、座りがちの生活、不規則な習慣は負担を蓄積し得る。年齢は病気の宣告ではなく、健康は遺伝、環境、仕事、医療にも左右される。管理できる部分は早めに手を打ちたい。</span><span class="i18n-en" lang="en">At thirty, people often trade future health for today’s efficiency. Fatigue, stress, inactivity and irregular routines can build burdens over time. Age is not a sentence to disease, and health also depends on genetics, environment, work and care. Protect what you can influence.</span></p><p><span class="i18n-zh" lang="zh-CN">不要把健康管理变成另一场竞争。适合自己身体状况的运动、充足睡眠、必要的就医、合理的饮食和恢复时间，都比依赖短期激情的极端计划更容易融入生活。身体不是需要被无限优化的机器，而是你体验世界的条件。</span><span class="i18n-ja" lang="ja">健康管理を新たな競争にしない。体調に合った運動、十分な睡眠、必要な受診、適切な食事と回復時間は、短期の熱意に頼る極端な計画より生活に取り入れやすい。身体は無限に最適化する機械ではなく、世界を経験するための条件だ。</span><span class="i18n-en" lang="en">Do not turn health into another competition. Appropriate movement, adequate sleep, needed medical care, balanced nutrition and recovery are easier to integrate than extreme plans fueled by temporary enthusiasm. Your body is not a machine for endless optimization; it is how you experience the world.</span></p><div class="reflection"><div class="eyebrow"><span class="i18n-zh" lang="zh-CN">停下来想一想</span><span class="i18n-ja" lang="ja">考えてみよう</span><span class="i18n-en" lang="en">PAUSE &amp; REFLECT</span></div><p><span class="i18n-zh" lang="zh-CN">如果明年的收入翻倍，但每天少睡两小时，且没有时间陪家人，你仍然认为这是一种进步吗？在什么条件下才值得？</span><span class="i18n-ja" lang="ja">来年の収入が倍になっても、毎日睡眠が2時間減り、家族との時間がなくなるなら進歩と言えるか。どんな条件なら引き受ける価値があるか。</span><span class="i18n-en" lang="en">If your income doubled next year but you slept two hours less and had no family time, would you still call it progress? Under what conditions would it be worth it?</span></p></div></section><section class="section-card" id="learning"><h2><span class="i18n-zh" lang="zh-CN">08 / 真正的学习，是改变判断与行动</span><span class="i18n-ja" lang="ja">08 / 学習とは判断と行動を変えること</span><span class="i18n-en" lang="en">08 / Real learning changes judgment and action</span></h2><p><span class="i18n-zh" lang="zh-CN">信息越来越容易获得，独立判断却不会因此自动增长。读完一本书、看完一门课，只代表接触了信息。能够解释其机制、识别适用边界、用自己的话复述，并在现实中检验，才更接近理解。</span><span class="i18n-ja" lang="ja">情報は手に入りやすくなったが、独立した判断力は自動的には育たない。本や講座を終えるのは情報に触れた段階だ。仕組みを説明し、適用範囲を見極め、自分の言葉で述べ、現実で試せて初めて理解に近づく。</span><span class="i18n-en" lang="en">Information is easier to obtain, but independent judgment does not grow automatically. Finishing a book or course means encountering information. Explaining its mechanism, identifying its limits, restating it and testing it in practice bring you closer to understanding.</span></p><h3><span class="i18n-zh" lang="zh-CN">一个可以反复使用的思考方法</span><span class="i18n-ja" lang="ja">繰り返し使える思考法</span><span class="i18n-en" lang="en">A reusable thinking method</span></h3><p><span class="i18n-zh" lang="zh-CN">遇到一个观点，先问它讨论的对象是什么，再问它的因果机制与成立条件；寻找反例，区分事实与推测，最后决定怎样检验。比如“努力就能成功”：努力方向、反馈质量、资源约束、运气与制度环境都会影响结果。一个有感染力的句子，不等于一个可靠的因果模型。</span><span class="i18n-ja" lang="ja">主張に出会ったら対象、因果の仕組み、成立条件を問い、反例を探し、事実と推測を区別し、検証方法を決める。「努力すれば成功する」なら、努力の方向、反応の質、資源、運、制度環境も結果に影響する。心を動かす言葉は信頼できる因果モデルと同じではない。</span><span class="i18n-en" lang="en">When encountering a claim, ask what it describes, how its causal mechanism works and under what conditions it holds. Look for counterexamples, separate fact from inference and decide how to test it. For “hard work leads to success,” direction, feedback, resources, luck and institutions also matter. A compelling sentence is not necessarily a reliable causal model.</span></p><div class="reflection"><div class="eyebrow"><span class="i18n-zh" lang="zh-CN">停下来想一想</span><span class="i18n-ja" lang="ja">考えてみよう</span><span class="i18n-en" lang="en">PAUSE &amp; REFLECT</span></div><p><span class="i18n-zh" lang="zh-CN">挑选你深信不疑的一个观点。什么证据会使你改变看法？如果答案是“没有”，你拥有的是可检验的判断，还是不可动摇的信念？</span><span class="i18n-ja" lang="ja">強く信じる主張を一つ選ぼう。どんな証拠があれば考えを変えるか。「何もない」なら、それは検証可能な判断か、揺るがない信念か。</span><span class="i18n-en" lang="en">Choose one belief you hold strongly. What evidence would change your mind? If the answer is “none,” is it a testable judgment or an unshakable conviction?</span></p></div></section><section class="section-card" id="relationships"><h2><span class="i18n-zh" lang="zh-CN">09 / 有些事情不能推迟到退休以后</span><span class="i18n-ja" lang="ja">09 / 退職後まで先送りできないこと</span><span class="i18n-en" lang="en">09 / Some things cannot wait until retirement</span></h2><p><span class="i18n-zh" lang="zh-CN">财富的增长有时可以延后消费，但亲情并不总能延后经营。孩子的童年不会暂停，父母的衰老不会等待，伴侣的信任也不只靠经济保障维持。家庭不是个人成功的附属品，陪伴本身就有价值。</span><span class="i18n-ja" lang="ja">資産形成のために消費を先送りできることはあるが、家族との関係はいつでも先送りできるわけではない。子どもの成長も親の老いも待ってはくれず、伴侶の信頼は経済的保障だけで維持できない。家族は個人の成功の付属品ではなく、共に過ごすこと自体に価値がある。</span><span class="i18n-en" lang="en">Consumption can sometimes be postponed to build wealth, but relationships cannot always wait. Childhood does not pause, parents continue to age, and a partner’s trust needs more than financial security. Family is not an accessory to personal success; presence is valuable in itself.</span></p><p><span class="i18n-zh" lang="zh-CN">同样，不要把信用理解为一种获取利益的技巧。守约、承认错误、尊重他人和承担责任，首先是值得选择的行为。真正成熟的生活系统，不是把一切都转换成收益，而是懂得什么东西不该被拿去交换。</span><span class="i18n-ja" lang="ja">信用も利益を得る技術と考えない。約束を守り、誤りを認め、他者を尊重し、責任を負うこと自体に価値がある。成熟した生活は何もかも収益に変えるのではなく、何を取引の対象にすべきでないかを知ることだ。</span><span class="i18n-en" lang="en">Do not treat trust as a technique for profit. Keeping promises, admitting mistakes, respecting others and accepting responsibility are worth doing in themselves. A mature life system does not monetize everything; it recognizes what should not be traded away.</span></p><div class="reflection"><div class="eyebrow"><span class="i18n-zh" lang="zh-CN">停下来想一想</span><span class="i18n-ja" lang="ja">考えてみよう</span><span class="i18n-en" lang="en">PAUSE &amp; REFLECT</span></div><p><span class="i18n-zh" lang="zh-CN">有没有一位重要的人，你总是计划“等有时间再陪伴”？你本周能够做出的一件具体行动是什么？</span><span class="i18n-ja" lang="ja">「時間ができたら」と先送りしている大切な人はいるか。今週できる具体的な行動は何か。</span><span class="i18n-en" lang="en">Is there someone important you keep promising to spend time with when life gets quieter? What specific action can you take this week?</span></p></div></section><section class="section-card" id="system"><h2><span class="i18n-zh" lang="zh-CN">10 / 设计一套能持续三十年的系统</span><span class="i18n-ja" lang="ja">10 / 30年続けられる仕組みを作る</span><span class="i18n-en" lang="en">10 / Build a system that can last thirty years</span></h2><p><span class="i18n-zh" lang="zh-CN">系统不是一份完美的日程表，而是即使遇到疲惫、忙碌和突发事件，也能够恢复运转的规则。把目标拆成最小可行行为，设立固定触发条件，记录结果，定期修正。生活出现变化时调整标准，而不是因为某一天做不到就放弃整个计划。</span><span class="i18n-ja" lang="ja">仕組みは完璧な予定表ではなく、疲労、多忙、突発事態の後も再稼働できるルールだ。目標を最小限の行動に分け、実行のきっかけを決め、結果を記録し、定期的に修正する。生活が変われば基準も調整し、一日できなかったからと全体を捨てない。</span><span class="i18n-en" lang="en">A system is not a perfect schedule; it is a set of rules that can recover after fatigue, busyness or disruption. Reduce goals to feasible actions, establish triggers, record results and review regularly. Adjust standards as life changes instead of abandoning the plan after a missed day.</span></p><table class="forensic-table"><thead><tr><th scope="col"><span class="i18n-zh" lang="zh-CN">周期</span><span class="i18n-ja" lang="ja">周期</span><span class="i18n-en" lang="en">Cadence</span></th><th scope="col"><span class="i18n-zh" lang="zh-CN">示例行动</span><span class="i18n-ja" lang="ja">行動例</span><span class="i18n-en" lang="en">Example action</span></th><th scope="col"><span class="i18n-zh" lang="zh-CN">验证</span><span class="i18n-ja" lang="ja">検証</span><span class="i18n-en" lang="en">Check</span></th></tr></thead><tbody><tr><td data-label-zh="周期" data-label-ja="周期" data-label-en="Cadence"><span class="i18n-zh" lang="zh-CN">每日</span><span class="i18n-ja" lang="ja">毎日</span><span class="i18n-en" lang="en">Daily</span></td><td data-label-zh="示例行动" data-label-ja="行動例" data-label-en="Example action"><span class="i18n-zh" lang="zh-CN">保护睡眠；学习十分钟；与家人交流</span><span class="i18n-ja" lang="ja">睡眠を守る・10分学ぶ・家族と話す</span><span class="i18n-en" lang="en">Protect sleep; learn for 10 minutes; connect with family</span></td><td data-label-zh="验证" data-label-ja="検証" data-label-en="Check"><span class="i18n-zh" lang="zh-CN">是否可持续？</span><span class="i18n-ja" lang="ja">続けられるか</span><span class="i18n-en" lang="en">Is it sustainable?</span></td></tr><tr><td data-label-zh="周期" data-label-ja="周期" data-label-en="Cadence"><span class="i18n-zh" lang="zh-CN">每周</span><span class="i18n-ja" lang="ja">毎週</span><span class="i18n-en" lang="en">Weekly</span></td><td data-label-zh="示例行动" data-label-ja="行動例" data-label-en="Example action"><span class="i18n-zh" lang="zh-CN">安排运动与恢复；检查时间分配</span><span class="i18n-ja" lang="ja">運動と休息・時間配分の確認</span><span class="i18n-en" lang="en">Schedule movement and recovery; review time use</span></td><td data-label-zh="验证" data-label-ja="検証" data-label-en="Check"><span class="i18n-zh" lang="zh-CN">哪件事挤掉了重要目标？</span><span class="i18n-ja" lang="ja">大切な目標を何が妨げたか</span><span class="i18n-en" lang="en">What crowded out priorities?</span></td></tr><tr><td data-label-zh="周期" data-label-ja="周期" data-label-en="Cadence"><span class="i18n-zh" lang="zh-CN">每月</span><span class="i18n-ja" lang="ja">毎月</span><span class="i18n-en" lang="en">Monthly</span></td><td data-label-zh="示例行动" data-label-ja="行動例" data-label-en="Example action"><span class="i18n-zh" lang="zh-CN">检查收支、债务和现金缓冲</span><span class="i18n-ja" lang="ja">収支・負債・現金余力の確認</span><span class="i18n-en" lang="en">Review cash flow, debt and reserves</span></td><td data-label-zh="验证" data-label-ja="検証" data-label-en="Check"><span class="i18n-zh" lang="zh-CN">能否承受意外？</span><span class="i18n-ja" lang="ja">不測の事態に耐えられるか</span><span class="i18n-en" lang="en">Can I absorb a shock?</span></td></tr><tr><td data-label-zh="周期" data-label-ja="周期" data-label-en="Cadence"><span class="i18n-zh" lang="zh-CN">每季度</span><span class="i18n-ja" lang="ja">四半期</span><span class="i18n-en" lang="en">Quarterly</span></td><td data-label-zh="示例行动" data-label-ja="行動例" data-label-en="Example action"><span class="i18n-zh" lang="zh-CN">复盘技能、健康、关系与风险</span><span class="i18n-ja" lang="ja">技能・健康・関係・リスクを振り返る</span><span class="i18n-en" lang="en">Review skills, health, relationships and risk</span></td><td data-label-zh="验证" data-label-ja="検証" data-label-en="Check"><span class="i18n-zh" lang="zh-CN">继续、停止、调整什么？</span><span class="i18n-ja" lang="ja">何を続け、やめ、変えるか</span><span class="i18n-en" lang="en">What should continue, stop or change?</span></td></tr></tbody></table><p><span class="i18n-zh" lang="zh-CN">每季度检查：哪些行为有效？哪些规则正在伤害其他重要目标？有哪些风险被遗漏？指标服务于价值，而不是替代价值。一个能坚持的普通方案，通常比无法执行的宏伟方案更有用。</span><span class="i18n-ja" lang="ja">四半期ごとに有効な行動、他の大切な目標を損なうルール、見落としたリスクを確認する。指標は価値に仕えるもので、価値の代わりではない。続けられる普通の計画は実行できない壮大な計画より役立つことが多い。</span><span class="i18n-en" lang="en">Each quarter, ask what works, what rules undermine other priorities and what risks you missed. Metrics serve values rather than replacing them. A modest plan you can sustain is often more useful than a grand plan you cannot execute.</span></p><div class="reflection"><div class="eyebrow"><span class="i18n-zh" lang="zh-CN">停下来想一想</span><span class="i18n-ja" lang="ja">考えてみよう</span><span class="i18n-en" lang="en">PAUSE &amp; REFLECT</span></div><p><span class="i18n-zh" lang="zh-CN">给自己设计一个“最忙的一周也能完成”的版本：一个健康行动、一个学习行动、一个财务行动和一个关系行动。你会选择什么？</span><span class="i18n-ja" lang="ja">最も忙しい週でもできる最低限の健康、学習、家計、人間関係の行動を一つずつ決めよう。何を選ぶか。</span><span class="i18n-en" lang="en">Design a version that works even in your busiest week: one health action, one learning action, one financial action and one relationship action. What will they be?</span></p></div></section><section class="section-card" id="review"><h2><span class="i18n-zh" lang="zh-CN">11 / 人生审计：从今天开始</span><span class="i18n-ja" lang="ja">11 / 人生の棚卸し：今日から</span><span class="i18n-en" lang="en">11 / A life audit: start today</span></h2><p><span class="i18n-zh" lang="zh-CN">以下不是人格测试，也没有总分。每一项只用于识别可以采取的下一步。不要因为暂时做不到而自责；先区分自己可以控制的因素与需要外部支持的因素。</span><span class="i18n-ja" lang="ja">以下は人格診断ではなく、合計点もない。次の一歩を見つけるための問いだ。できないことを責めず、自分で変えられる要因と外部の支援が必要な要因を区別しよう。</span><span class="i18n-en" lang="en">This is not a personality test and has no total score. Each item identifies a possible next step. Do not blame yourself for what is currently impossible; distinguish what you can control from what requires outside support.</span></p><div class="audit"><label class="check"><input type="checkbox" id="audit-0"><span><span class="i18n-zh" lang="zh-CN">我知道自己的固定支出和债务。</span><span class="i18n-ja" lang="ja">固定費と負債を把握している。</span><span class="i18n-en" lang="en">I know my fixed expenses and debt.</span></span></label><label class="check"><input type="checkbox" id="audit-1"><span><span class="i18n-zh" lang="zh-CN">我有与现实负担相适应的应急安排。</span><span class="i18n-ja" lang="ja">負担に応じた緊急時の備えがある。</span><span class="i18n-en" lang="en">I have an emergency plan suited to my obligations.</span></span></label><label class="check"><input type="checkbox" id="audit-2"><span><span class="i18n-zh" lang="zh-CN">我为睡眠、运动和恢复留出时间。</span><span class="i18n-ja" lang="ja">睡眠・運動・回復の時間を確保している。</span><span class="i18n-en" lang="en">I make time for sleep, movement and recovery.</span></span></label><label class="check"><input type="checkbox" id="audit-3"><span><span class="i18n-zh" lang="zh-CN">我能指出最近学到并应用的一项知识。</span><span class="i18n-ja" lang="ja">最近学び、応用した知識を一つ挙げられる。</span><span class="i18n-en" lang="en">I can identify something recently learned and applied.</span></span></label><label class="check"><input type="checkbox" id="audit-4"><span><span class="i18n-zh" lang="zh-CN">我会定期检查并调整错误的长期计划。</span><span class="i18n-ja" lang="ja">長期計画を定期的に検証・修正する。</span><span class="i18n-en" lang="en">I periodically test and revise long-term plans.</span></span></label><label class="check"><input type="checkbox" id="audit-5"><span><span class="i18n-zh" lang="zh-CN">我没有把重要关系无限期推迟。</span><span class="i18n-ja" lang="ja">大切な関係を無期限に先送りしていない。</span><span class="i18n-en" lang="en">I do not indefinitely postpone important relationships.</span></span></label><label class="check"><input type="checkbox" id="audit-6"><span><span class="i18n-zh" lang="zh-CN">我知道什么东西不愿为了金钱而牺牲。</span><span class="i18n-ja" lang="ja">お金のために犠牲にしたくないものが明確だ。</span><span class="i18n-en" lang="en">I know what I refuse to sacrifice for money.</span></span></label></div><p><span class="i18n-zh" lang="zh-CN">勾选仅作当前页面的自我检查，不上传、不评分，刷新页面后不保证保留。</span><span class="i18n-ja" lang="ja">チェックはこのページでの自己確認のみ。送信・採点はせず、再読み込み後の保持は保証しない。</span><span class="i18n-en" lang="en">Checks are for reflection on this page only: no upload or scoring; they may not persist after refresh.</span></p><p><span class="i18n-zh" lang="zh-CN">选择最需要改善的一项，在接下来的七天做一个小实验。写下行动、完成标准和复盘日期。七天不是为了彻底改变人生，而是为了获得真实反馈。</span><span class="i18n-ja" lang="ja">最も改善したい項目を一つ選び、今後7日間の小さな実験を行う。行動、完了条件、振り返りの日を記す。7日間は人生を一変させるためではなく、現実の反応を得るためだ。</span><span class="i18n-en" lang="en">Choose one area and run a small experiment over the next seven days. Write the action, completion criterion and review date. Seven days will not transform a life; they can produce real feedback.</span></p></section><section class="section-card" id="closing"><h2><span class="i18n-zh" lang="zh-CN">12 / 写给六十岁的自己</span><span class="i18n-ja" lang="ja">12 / 60歳の自分へ</span><span class="i18n-en" lang="en">12 / A letter to your sixty-year-old self</span></h2><p><span class="i18n-zh" lang="zh-CN">三十岁，你不必急着向世界证明自己，也不必因为别人走得快就否定自己的步伐。你真正需要建立的，不是一套快速赚钱的方法，而是一套不容易崩溃、能够不断修正的人生系统。</span><span class="i18n-ja" lang="ja">30歳のあなたは世界に自分を証明しようと急ぐ必要も、他人の速さを見て自分の歩みを否定する必要もない。必要なのは早く稼ぐ方法ではなく、簡単には崩れず、修正し続けられる生活の仕組みだ。</span><span class="i18n-en" lang="en">At thirty, you need not rush to prove yourself or reject your pace because others move faster. What you need is not a quick way to earn money, but a life system that resists collapse and can continually adapt.</span></p><p><span class="i18n-zh" lang="zh-CN">认真保护你的身体，管理你的财富，更新你的认知，守护你的信用，珍惜那些与你共同生活的人。也给自己留下不必证明生产力的时间：看一场日落，和家人吃饭，安静地思考，享受生命本身。</span><span class="i18n-ja" lang="ja">身体を大切にし、資産を管理し、理解を更新し、信用を守り、共に生きる人を大切にする。生産性を証明しなくてよい時間も残そう。夕日を眺め、家族と食卓を囲み、静かに考え、生きることそのものを味わう。</span><span class="i18n-en" lang="en">Protect your body, manage your wealth, update your understanding, keep your commitments and cherish the people who share your life. Leave time that need not prove its productivity: watch a sunset, eat with family, think quietly and enjoy being alive.</span></p><p><span class="i18n-zh" lang="zh-CN">未来不会因为你认真生活就保证善待你。但认真而有节制地经营今天，可以增加你面对未来时的韧性与选择。六十岁时的你，也许并不在意三十岁那一年错过了哪一个风口，而会感谢那些没有被透支的健康、没有被忽视的关系，以及始终愿意学习和重新开始的自己。</span><span class="i18n-ja" lang="ja">真剣に生きても未来が必ず報いてくれるわけではない。それでも今日を節度をもって整えることは、未来への耐性と選択肢を増やし得る。60歳のあなたは30歳で逃した流行より、守ってきた健康、関係、学び直す意志に感謝するかもしれない。</span><span class="i18n-en" lang="en">The future does not promise kindness in exchange for serious living. But deliberate stewardship today can increase resilience and options tomorrow. At sixty, you may care less about a missed boom at thirty than about the health you protected, the relationships you tended and the willingness to learn and begin again.</span></p><blockquote><span class="i18n-zh" lang="zh-CN">不要为了获得生活的资本，而忘记生活本身。把时间投入真正值得的事情。</span><span class="i18n-ja" lang="ja">生きるための資本を得ようとして、生きること自体を忘れない。本当に価値のあることに時間を使おう。</span><span class="i18n-en" lang="en">Do not forget life itself in the pursuit of the resources to live it. Invest your time in what truly matters.</span></blockquote></section><footer><p>UNIXSHELL · <span class="i18n-zh" lang="zh-CN">思想与人生</span><span class="i18n-ja" lang="ja">思想と人生</span><span class="i18n-en" lang="en">Life &amp; Thought</span></p><p><span class="i18n-zh" lang="zh-CN">基于用户原稿扩写的思想随笔。模型、例子与行动建议用于思考，不构成个别投资或医疗建议。</span><span class="i18n-ja" lang="ja">原稿をもとに拡張した思想エッセイ。モデル、例、行動案は考察用であり、個別の投資・医療助言ではない。</span><span class="i18n-en" lang="en">An expanded essay based on the original manuscript. Models, examples and suggested actions are for reflection, not individual investment or medical advice.</span></p><a href="#opening" style="color:var(--accent-blue)"><span class="i18n-zh" lang="zh-CN">返回正文开头</span><span class="i18n-ja" lang="ja">本文の冒頭へ</span><span class="i18n-en" lang="en">Return to the beginning</span></a></footer></main><script>document.querySelectorAll(".lang-choice").forEach(el=>el.addEventListener("change",()=>{document.documentElement.lang={zh:"zh-CN",ja:"ja",en:"en"}[el.id.slice(5)];}));</script></body></html>
