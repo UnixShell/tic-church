@@ -1,0 +1,545 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1120"><meta name="color-scheme" content="dark"><meta name="description" content="UNIXSHELL 深海军蓝研究专题：球场之外，看不见的机会。一个学生在日本高尔夫球场工作的真实经历，以及关于机会成本、信息环境、人与人之间的相遇与信仰的研究。中日英完整正文。"><meta property="og:type" content="article"><meta property="og:title" content="球场之外，看不见的机会"><title>球场之外，看不见的机会 | UNIXSHELL</title><style>
+:root{--bg-dark:#0b1120;--card-bg:#151f32;--card-border:#283650;--text-main:#f1f5f9;--text-muted:#94a3b8;--accent-blue:#38bdf8;--accent-red:#f43f5e;--accent-amber:#fbbf24;--accent-emerald:#34d399;--code-bg:#070b14;--radius-card:14px;--radius-panel:20px;--shadow-soft:0 20px 55px rgba(0,0,0,.17)}
+
+:root{--body-font:17px;--read-width:790px;--stroke:rgba(135,173,215,.19)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:103px;-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--bg-dark);color:var(--text-main);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Hiragino Sans','Noto Sans CJK SC',Meiryo,system-ui,sans-serif;line-height:1.7;overflow-wrap:anywhere}
+body:before{content:"";position:fixed;z-index:-1;top:-300px;right:-200px;width:900px;height:760px;background:radial-gradient(circle,rgba(16,86,118,.18),transparent 65%);pointer-events:none}
+button,label{font:inherit}button{cursor:pointer}a{color:#89d8fb}a:hover{color:white}::selection{background:#38bdf855;color:white}
+:focus-visible{outline:2px solid #a5e9ff;outline-offset:4px}
+.language-input{position:fixed;top:4px;left:3px;width:1px;height:1px;opacity:.001;z-index:-2}
+.t-inline,.t-block{display:none!important}
+#lang-zh:checked~.site .t-inline.t-zh,#lang-ja:checked~.site .t-inline.t-ja,#lang-en:checked~.site .t-inline.t-en{display:inline!important}
+#lang-zh:checked~.site .t-block.t-zh,#lang-ja:checked~.site .t-block.t-ja,#lang-en:checked~.site .t-block.t-en{display:block!important}
+#lang-zh:checked~.site label[for=lang-zh],#lang-ja:checked~.site label[for=lang-ja],#lang-en:checked~.site label[for=lang-en]{color:#071a29;border-color:var(--accent-blue);background:var(--accent-blue)}
+#lang-zh:focus-visible~.site label[for=lang-zh],#lang-ja:focus-visible~.site label[for=lang-ja],#lang-en:focus-visible~.site label[for=lang-en]{outline:2px solid #fff;outline-offset:3px}
+.site{min-height:100vh}
+.skip{position:absolute;left:12px;top:-70px;background:var(--accent-blue);color:#06131c;padding:12px 18px;z-index:200}
+.skip:focus{top:12px}
+.shell{max-width:1264px;margin:0 auto;padding-left:25px;padding-right:25px}
+.top-toolbar{position:sticky;top:0;z-index:80;background:rgba(11,17,32,.91);border-bottom:1px solid #283650;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.top-toolbar .inner{height:72px;display:flex;align-items:center;gap:20px;max-width:1264px;margin:auto;padding:0 25px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text-main);text-decoration:none;white-space:nowrap;font-size:12px;letter-spacing:.14em;font-weight:800}
+.brand-mark{color:var(--accent-blue);font-size:21px;line-height:1}.brand .off{color:#8497b0;letter-spacing:.1em;font-weight:500}
+.quick-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;white-space:nowrap;align-items:center;min-width:30px}
+.quick-nav::-webkit-scrollbar{display:none}.nav-pill{display:inline-flex;gap:5px;color:#a8bcd5;text-decoration:none;font-size:11px;font-weight:700;padding:9px 10px;border-radius:8px;border:1px solid transparent;transition:all .2s}
+.nav-pill:hover,.nav-pill.active{color:var(--accent-blue);background:#14243a;border-color:#2a465c}
+.lang-switch{display:flex;gap:2px;align-items:center;padding:3px;border:1px solid #334964;border-radius:10px;white-space:nowrap}.lang-switch label{cursor:pointer;color:#bdcadd;font-weight:750;font-size:11px;border-radius:7px;padding:8px 10px;transition:background .2s;border:1px solid transparent}
+.toolbar-actions{display:flex;gap:6px}.tool-btn{background:#15253c;color:#d0dff2;border:1px solid #334966;border-radius:8px;min-width:35px;height:36px;font-size:12px;font-weight:750}.tool-btn:hover{background:#243650;color:white}
+.hero{margin-top:27px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(350px,.88fr);min-height:560px;overflow:hidden;border-radius:22px;border:1px solid #2c4460;background:linear-gradient(130deg,#15283e 0%,#111e31 51%,#0b1729 100%);box-shadow:0 30px 70px rgba(0,0,0,.2)}
+.hero-copy{padding:72px 48px 50px 52px;position:relative;z-index:1}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.23em;color:var(--accent-blue);text-transform:uppercase}
+.hero h1{font-size:clamp(45px,5vw,76px);line-height:1.16;letter-spacing:-.045em;margin:36px 0 26px;font-weight:800;color:#f3f7ff}.hero h1 em{display:block;font-style:normal;color:#86d5f7}
+.hero .lead{font-size:clamp(17px,1.5vw,21px);line-height:1.75;color:#c6d4e6;max-width:660px;margin:0 0 18px}
+.hero .maxim{font-family:Georgia,'Hiragino Mincho ProN','Songti SC',serif;color:#95a8c1;font-size:clamp(14px,1.16vw,17px);line-height:1.7;max-width:560px;margin:0 0 28px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:7px;margin:24px 0 26px}.meta-pill{border:1px solid #3b526c;border-radius:7px;color:#c5d6e9;padding:6px 9px;font:11px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.05em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}.cta{min-height:44px;display:inline-flex;gap:8px;align-items:center;text-decoration:none;background:var(--accent-blue);color:#091726;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:850}.cta:hover{background:#78d7fb;color:#061521}.cta.secondary{background:transparent;color:#d7e9f9;border:1px solid #3b5876}.cta.secondary:hover{border-color:#8ad1f1}
+.hero-art{border-left:1px solid rgba(102,147,187,.14);position:relative;min-width:0;background:radial-gradient(circle at 45% 46%,rgba(19,91,130,.18),transparent 58%)}
+.hero-art svg{width:100%;height:100%;min-height:500px;display:block}.art-note{position:absolute;left:32px;bottom:24px;color:#7493b6;font:10px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.13em}
+.reading-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:23px;align-items:start;margin-top:24px;margin-bottom:90px}
+.rail{position:sticky;top:95px;border:1px solid var(--card-border);border-radius:16px;background:#111e30;padding:19px 14px;max-height:calc(100vh - 115px);overflow-y:auto;scrollbar-width:thin}
+.rail .rail-title{font-size:11px;letter-spacing:.19em;font-weight:750;color:#94a9c0;margin:2px 6px 15px;padding-bottom:13px;border-bottom:1px solid #314055}
+.toc{display:flex;flex-direction:column;gap:1px}.toc a{display:flex;align-items:center;gap:11px;color:#b4c2d5;padding:9px 8px;border-radius:8px;text-decoration:none;font-size:12px;line-height:1.35}.toc a:hover,.toc a.active{background:#193049;color:#f5faff}.toc .num{color:var(--accent-blue);font:11px ui-monospace,monospace;width:23px;flex-shrink:0}
+.rail-bottom{border-top:1px solid #314055;padding:15px 6px 2px;margin-top:13px;color:#94a9c0;font-size:11px;line-height:1.7}.rail-bottom .microline{display:block;color:#b4cadc;font-size:10px;letter-spacing:.12em;margin-bottom:5px}
+.reading-body{min-width:0}.panel,.chapter{border:1px solid var(--card-border);border-radius:17px;background:#121f33;box-shadow:0 10px 36px rgba(0,0,0,.075)}
+.panel{padding:31px 34px;margin-bottom:22px}.kicker{font:750 11px ui-monospace,Consolas,monospace;color:var(--accent-blue);letter-spacing:.13em;text-transform:uppercase;margin-bottom:13px}.panel h2{font-size:clamp(21px,2.1vw,28px);line-height:1.42;margin:0 0 15px}.panel p{color:#c1d0e1;font-size:15px;line-height:1.85;margin:0 0 12px}
+.summary-quote{border-left:3px solid var(--accent-blue);padding:4px 0 4px 17px;color:#d6e6f4!important;font-size:18px!important;line-height:1.78!important}
+.breadcrumb{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#809bb8;font:11px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.05em;margin-bottom:19px}
+.lenses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:20px}.lens{background:#0e1a2c;border:1px solid #2b415a;padding:18px 15px;border-radius:13px;min-width:0}.lens .marker{display:inline-flex;min-width:30px;height:27px;align-items:center;justify-content:center;background:#14354b;border-radius:6px;color:#64cef8;font:700 11px ui-monospace,monospace}.lens strong{display:block;color:#eef5ff;font-size:14px;margin:11px 0 5px}.lens p{font-size:12px;margin:0;color:#9cb0c7;line-height:1.65}
+.evidence{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}.evidence th{text-align:left;background:#192c43;color:#9acdeb;font:700 11px ui-monospace,monospace;letter-spacing:.06em;padding:12px}.evidence td{padding:15px 12px;border-top:1px solid #2b4059;vertical-align:top;color:#c2d0e1;line-height:1.65}.evidence td:first-child{font-weight:750;color:#f1f8fd;width:27%}.evidence-wrap{overflow-x:auto;border:1px solid #304660;border-radius:11px}.source-note{margin-top:16px!important;font-size:12px!important;color:#97aabc!important}
+.chapter{padding:36px 40px;margin-bottom:21px;scroll-margin-top:94px;position:relative;overflow:hidden}
+.chapter:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,rgba(56,189,248,.55),transparent 55%)}
+.chapter-id{font:700 11px ui-monospace,Consolas,monospace;letter-spacing:.22em;color:#73c9ef;margin-bottom:18px;display:flex;gap:14px;align-items:center}.chapter-id:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#2f435d,transparent)}
+.chapter .lang-content{max-width:var(--read-width)}.chapter .lang-content h2{font-size:clamp(22px,2.35vw,31px);line-height:1.44;letter-spacing:-.02em;color:#edf5ff;margin:0 0 24px;font-weight:800}
+.chapter .lang-content h3{font-size:18px;line-height:1.55;color:#8ad6f7;margin:28px 0 15px}
+.chapter .lang-content p{font-size:var(--body-font);line-height:1.91;color:#cbd6e5;margin:0 0 1.17em;letter-spacing:.003em}
+.chapter .lang-content strong{color:#f5f8ff;font-weight:750}
+.chapter .lang-content blockquote{margin:24px 0;background:#162b43;border-left:3px solid #38bdf8;padding:17px 19px;border-radius:0 10px 10px 0}.chapter .lang-content blockquote p{color:#e0eefb;margin:0;font-size:16px}
+.chapter .lang-content a{overflow-wrap:anywhere;text-decoration-color:#577f9c;text-underline-offset:3px}
+.chapter .lang-content p:has(> strong:first-child){margin-top:18px}
+.chapter-00{border-color:#365872;background:linear-gradient(140deg,#17283f 0%,#121f33 66%)}
+.chapter-12{background:linear-gradient(135deg,#182b3e,#111f31)}
+.chapter-12 .lang-content p:last-child strong{font-family:Georgia,'Hiragino Mincho ProN','Songti SC',serif;color:#a9e4fb;font-size:1.07em;line-height:1.8}
+.chapter-13{background:#101b2a}.chapter-13 .lang-content p{font-size:14px;line-height:1.85;color:#b7c9da}
+.report-footer{border-top:1px solid #314056;padding:28px 0 62px;display:flex;justify-content:space-between;gap:24px;color:#8da4bc;font-size:12px}.report-footer .sign{color:#e0edfb;font-size:13px;font-weight:800;letter-spacing:.12em}.report-footer p{margin:8px 0 0;max-width:620px;line-height:1.8}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent-blue);width:0;z-index:120;pointer-events:none}
+#topbutton{position:fixed;bottom:24px;right:26px;z-index:40;width:44px;height:44px;border:1px solid #3b5673;border-radius:13px;background:#15283dcc;color:#cde8f7;backdrop-filter:blur(9px);opacity:0;pointer-events:none;transition:opacity .2s}#topbutton.visible{opacity:1;pointer-events:auto}
+.focus-mode .rail,.focus-mode #scope,.focus-mode .hero-art{display:none}.focus-mode .reading-layout{grid-template-columns:minmax(0,1fr);max-width:900px;margin-left:auto;margin-right:auto}.focus-mode .reading-body{width:100%}.focus-mode .hero{grid-template-columns:1fr;max-width:900px;margin-left:auto;margin-right:auto;min-height:auto}.focus-mode .chapter .lang-content{max-width:780px}
+@media(max-width:1100px){.top-toolbar .inner{gap:11px}.brand .off{display:none}.hero{grid-template-columns:1.07fr .93fr}.hero-copy{padding:58px 34px 43px}.hero h1{font-size:clamp(44px,5vw,64px)}}
+@media(max-width:960px){.rail{display:none}.reading-layout{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:1fr .84fr}.hero-art svg{min-height:440px}.hero-copy{padding:45px 32px}.hero h1{font-size:clamp(43px,5.8vw,60px)}.top-toolbar .inner{height:67px}}
+@media(max-width:720px){.shell{padding-left:14px;padding-right:14px}.top-toolbar .inner{padding:0 12px;height:62px;gap:9px}.brand{font-size:11px;letter-spacing:.08em}.brand .off{display:none}.quick-nav{order:5;flex-basis:100%;min-width:100%;padding-bottom:4px}.top-toolbar .inner{flex-wrap:wrap;height:auto;min-height:64px;padding-top:10px;padding-bottom:7px}.lang-switch{margin-left:auto}.lang-switch label{font-size:10px;padding:7px 8px}.toolbar-actions{display:none}.hero{margin-top:14px;display:block;min-height:0;border-radius:18px}.hero-copy{padding:37px 24px 29px}.hero h1{font-size:clamp(36px,8.6vw,58px);margin:25px 0 20px}.hero .lead{font-size:17px}.hero .maxim{font-size:14px}.hero-art{border-left:0;border-top:1px solid #22344b;height:254px}.hero-art svg{min-height:0;height:280px}.art-note{font-size:9px;bottom:10px;left:20px}.reading-layout{margin-top:16px;gap:0}.panel{padding:24px 20px;border-radius:15px;margin-bottom:15px}.chapter{padding:27px 21px;border-radius:15px;margin-bottom:14px}.chapter .lang-content p{line-height:1.84}.lenses{grid-template-columns:1fr}.lens{padding:14px 15px;display:grid;grid-template-columns:37px 1fr;gap:2px 10px;align-items:start}.lens .marker{grid-row:span 2}.lens strong{margin:0}.lens p{margin:0}.report-footer{display:block;padding-bottom:90px}.report-footer .right{margin-top:18px}.evidence{font-size:12px}.evidence td{padding:12px 10px}#topbutton{bottom:15px;right:15px}}
+@media(max-width:380px){.brand{font-size:10px}.hero-copy{padding:30px 18px}.hero h1{font-size:35px}.panel,.chapter{padding-left:16px;padding-right:16px}.meta-pill{font-size:10px}.nav-pill{font-size:10px;padding:7px}.lang-switch label{padding:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+@media print{html,body{background:white!important;color:#111!important;color-scheme:light}body:before,.top-toolbar,.hero-art,.rail,#progress,#topbutton,.hero-actions{display:none!important}.shell{max-width:none;padding:0 16px}.hero{box-shadow:none;border:0;border-bottom:2px solid #333;background:white;color:#111;min-height:0;margin:0}.hero-copy{padding:18px 0}.hero h1{color:#111;font-size:33pt}.hero h1 em{color:#155c79}.hero .eyebrow,.kicker,.chapter-id{color:#155c79}.hero .lead,.hero .maxim{color:#333}.reading-layout{display:block;margin:0}.panel,.chapter{background:white!important;border:0;border-bottom:1px solid #ddd;box-shadow:none;break-inside:auto;padding:22px 0}.panel h2,.chapter .lang-content h2,.chapter .lang-content h3{color:#111}.panel p,.chapter .lang-content p,.chapter .lang-content strong,.chapter .lang-content blockquote p{color:#222}.lens{background:white;border:1px solid #ddd}.lens strong,.lens p{color:#222}.evidence td,.evidence th{color:#333}.evidence th{background:#eee}.report-footer{color:#444}.chapter h2{break-after:avoid}.chapter p{orphans:3;widows:3}.meta-pill{color:#444;border-color:#aaa}.focus-mode .hero-art{display:none!important}}
+</style></head><body><input id="lang-zh" name="language" class="language-input" type="radio" value="zh" checked><input id="lang-ja" name="language" class="language-input" type="radio" value="ja"><input id="lang-en" name="language" class="language-input" type="radio" value="en"><div class="site" id="site"><div id="progress"></div><a class="skip" href="#main">Skip to content</a><div class="top-toolbar"><div class="inner"><a href="#top" class="brand" aria-label="UNIXSHELL home"><span class="brand-mark">◈</span> UNIXSHELL <span class="off"> / INTELLIGENCE</span></a><nav class="quick-nav" aria-label="Chapter navigation"><a class="nav-pill" href="#chapter-00"><span style="color:#38bdf8">00</span> <span lang="zh-CN" class="t-inline t-zh">序言</span><span lang="ja" class="t-inline t-ja">序章</span><span lang="en" class="t-inline t-en">Prologue</span></a><a class="nav-pill" href="#chapter-01"><span style="color:#38bdf8">01</span> <span lang="zh-CN" class="t-inline t-zh">机会成本</span><span lang="ja" class="t-inline t-ja">機会費用</span><span lang="en" class="t-inline t-en">Opportunity cost</span></a><a class="nav-pill" href="#chapter-02"><span style="color:#38bdf8">02</span> <span lang="zh-CN" class="t-inline t-zh">努力与明天</span><span lang="ja" class="t-inline t-ja">努力と明日</span><span lang="en" class="t-inline t-en">Effort &amp; tomorrow</span></a><a class="nav-pill" href="#chapter-03"><span style="color:#38bdf8">03</span> <span lang="zh-CN" class="t-inline t-zh">高尔夫球场</span><span lang="ja" class="t-inline t-ja">ゴルフ場</span><span lang="en" class="t-inline t-en">Why golf?</span></a><a class="nav-pill" href="#chapter-04"><span style="color:#38bdf8">04</span> <span lang="zh-CN" class="t-inline t-zh">信息价值</span><span lang="ja" class="t-inline t-ja">情報の価値</span><span lang="en" class="t-inline t-en">Information value</span></a><a class="nav-pill" href="#chapter-05"><span style="color:#38bdf8">05</span> <span lang="zh-CN" class="t-inline t-zh">日本商业网络</span><span lang="ja" class="t-inline t-ja">日本のネットワーク</span><span lang="en" class="t-inline t-en">Japan networks</span></a><a class="nav-pill" href="#chapter-06"><span style="color:#38bdf8">06</span> <span lang="zh-CN" class="t-inline t-zh">为何推荐</span><span lang="ja" class="t-inline t-ja">勧める理由</span><span lang="en" class="t-inline t-en">Why recommend</span></a><a class="nav-pill" href="#chapter-07"><span style="color:#38bdf8">07</span> <span lang="zh-CN" class="t-inline t-zh">何时不打</span><span lang="ja" class="t-inline t-ja">しない選択</span><span lang="en" class="t-inline t-en">When not to play</span></a><a class="nav-pill" href="#chapter-08"><span style="color:#38bdf8">08</span> <span lang="zh-CN" class="t-inline t-zh">关系伦理</span><span lang="ja" class="t-inline t-ja">関係の倫理</span><span lang="en" class="t-inline t-en">Human dignity</span></a><a class="nav-pill" href="#chapter-09"><span style="color:#38bdf8">09</span> <span lang="zh-CN" class="t-inline t-zh">投资风险</span><span lang="ja" class="t-inline t-ja">投資リスク</span><span lang="en" class="t-inline t-en">Investment risk</span></a><a class="nav-pill" href="#chapter-10"><span style="color:#38bdf8">10</span> <span lang="zh-CN" class="t-inline t-zh">相遇的机制</span><span lang="ja" class="t-inline t-ja">出会いの仕組み</span><span lang="en" class="t-inline t-en">How meetings happen</span></a><a class="nav-pill" href="#chapter-11"><span style="color:#38bdf8">11</span> <span lang="zh-CN" class="t-inline t-zh">研究结论</span><span lang="ja" class="t-inline t-ja">研究結論</span><span lang="en" class="t-inline t-en">Conclusions</span></a><a class="nav-pill" href="#chapter-12"><span style="color:#38bdf8">12</span> <span lang="zh-CN" class="t-inline t-zh">终章</span><span lang="ja" class="t-inline t-ja">終章</span><span lang="en" class="t-inline t-en">Epilogue</span></a><a class="nav-pill" href="#chapter-13"><span style="color:#38bdf8">13</span> <span lang="zh-CN" class="t-inline t-zh">来源</span><span lang="ja" class="t-inline t-ja">出典</span><span lang="en" class="t-inline t-en">Sources</span></a></nav><div class="lang-switch" role="group" aria-label="Language"><label for="lang-zh">中文</label><label for="lang-ja">日本語</label><label for="lang-en">EN</label></div><div class="toolbar-actions"><button class="tool-btn" id="fontMinus" title="Smaller text" aria-label="Smaller text">A−</button><button class="tool-btn" id="fontPlus" title="Larger text" aria-label="Larger text">A+</button><button class="tool-btn" id="focusToggle" title="Focus mode" aria-label="Focus mode">▣</button><button class="tool-btn" id="printButton" title="Print" aria-label="Print">▤</button></div></div></div><div class="shell"><header class="hero" id="top"><div class="hero-copy"><div class="eyebrow">UNIXSHELL / HUMAN NETWORK INTELLIGENCE · ESSAY 01</div><div class="t-block t-zh" lang="zh-CN"><h1>球场之外，<em>看不见的机会</em></h1><p class="lead">一次未曾计划的相遇，如何让一个人看见原本不知道的选择。</p><p class="maxim">我们能认真度过今天，却不必以为明天掌握在自己手中。</p></div><div class="t-block t-ja" lang="ja"><h1>フェアウェイの向こうにある、<em>見えない機会</em></h1><p class="lead">予期しなかった出会いが、知らなかった選択肢への窓を開く。</p><p class="maxim">今日を誠実に生きる。それでも、明日が自分の手にあると思い込まない。</p></div><div class="t-block t-en" lang="en"><h1>Beyond the Fairway<em>Opportunities We Cannot See</em></h1><p class="lead">How an unplanned encounter revealed a choice I did not know I had.</p><p class="maxim">We can live responsibly today without claiming control over tomorrow.</p></div><div class="hero-meta"><span class="meta-pill">UNIXSHELL · V7</span><span class="meta-pill">2026.12.17</span><span class="meta-pill">14 SECTIONS</span><span class="meta-pill">ZH / JA / EN</span></div><div class="hero-actions"><a class="cta" href="#main"><span lang="zh-CN" class="t-inline t-zh">阅读报告</span><span lang="ja" class="t-inline t-ja">本文を読む</span><span lang="en" class="t-inline t-en">Read the report</span> ↓</a><a class="cta secondary" href="#scope"><span lang="zh-CN" class="t-inline t-zh">研究边界</span><span lang="ja" class="t-inline t-ja">研究上の区分</span><span lang="en" class="t-inline t-en">Research boundary</span> ↗</a></div></div><div class="hero-art"><svg viewBox="0 0 490 520" role="img" aria-labelledby="golfVizTitle golfVizDesc"><title id="golfVizTitle">An unexpected encounter</title><desc id="golfVizDesc">A curved trail crosses a stylized golf-course field, connecting duty, encounter, information, choice and an uncertain tomorrow.</desc><defs><radialGradient id="hg"><stop stop-color="#1a6588" stop-opacity=".2"/><stop offset="1" stop-color="#0e1b2e" stop-opacity="0"/></radialGradient><linearGradient id="trail"><stop stop-color="#34d399"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#a5e9ff"/></linearGradient></defs><circle cx="248" cy="248" r="205" fill="url(#hg)" stroke="#2e4962" stroke-width="1"/><circle cx="248" cy="248" r="169" fill="none" stroke="#28445e" stroke-dasharray="3 9"/><ellipse cx="245" cy="258" rx="98" ry="171" fill="none" stroke="#23435e" stroke-width="1" transform="rotate(23 245 258)"/><ellipse cx="245" cy="258" rx="61" ry="131" fill="none" stroke="#23435e" stroke-width="1" transform="rotate(23 245 258)"/><path d="M104 393 C122 321 173 345 195 278 S288 181 345 122" stroke="url(#trail)" stroke-width="3" stroke-dasharray="7 12" stroke-linecap="round" fill="none"/><circle cx="104" cy="393" r="9" fill="#101d2d" stroke="#34d399" stroke-width="3"/><circle cx="195" cy="278" r="11" fill="#123147" stroke="#38bdf8" stroke-width="3"/><circle cx="345" cy="122" r="9" fill="#102b41" stroke="#90e2ff" stroke-width="3"/><circle cx="195" cy="278" r="29" fill="none" stroke="#38bdf8" stroke-width="1" opacity=".45"/><circle cx="195" cy="278" r="45" fill="none" stroke="#38bdf8" stroke-width="1" opacity=".18"/><g font-family="ui-monospace,Consolas,monospace" fill="#c9e3f4" letter-spacing="2"><text x="52" y="431" font-size="12">TODAY</text><text x="151" y="335" font-size="10">ENCOUNTER</text><text x="319" y="96" font-size="11">TOMORROW</text></g><g font-family="ui-monospace,Consolas,monospace" fill="#7496af" font-size="9" letter-spacing="1"><text x="53" y="445">DUTY</text><text x="151" y="347">INFORMATION</text><text x="319" y="109">UNKNOWN</text></g><path d="M331 416 h120 M331 417 v-26" stroke="#28425a" fill="none"/><text x="331" y="386" fill="#799bb4" font-size="10" letter-spacing="2" font-family="monospace">NOT A RETURN CHART</text></svg><div class="art-note">AN ENCOUNTER · NOT A FORMULA FOR SUCCESS</div></div></header><main id="main" class="reading-layout"><aside class="rail"><div class="rail-title"><span lang="zh-CN" class="t-inline t-zh">章节索引</span><span lang="ja" class="t-inline t-ja">章の目次</span><span lang="en" class="t-inline t-en">Chapter index</span> / 14</div><nav class="toc" aria-label="Table of contents"><a href="#chapter-00"><span class="num">00</span><span class="t-inline t-zh" lang="zh-CN">序言</span><span class="t-inline t-ja" lang="ja">序章</span><span class="t-inline t-en" lang="en">Prologue</span></a><a href="#chapter-01"><span class="num">01</span><span class="t-inline t-zh" lang="zh-CN">机会成本</span><span class="t-inline t-ja" lang="ja">機会費用</span><span class="t-inline t-en" lang="en">Opportunity cost</span></a><a href="#chapter-02"><span class="num">02</span><span class="t-inline t-zh" lang="zh-CN">努力与明天</span><span class="t-inline t-ja" lang="ja">努力と明日</span><span class="t-inline t-en" lang="en">Effort &amp; tomorrow</span></a><a href="#chapter-03"><span class="num">03</span><span class="t-inline t-zh" lang="zh-CN">高尔夫球场</span><span class="t-inline t-ja" lang="ja">ゴルフ場</span><span class="t-inline t-en" lang="en">Why golf?</span></a><a href="#chapter-04"><span class="num">04</span><span class="t-inline t-zh" lang="zh-CN">信息价值</span><span class="t-inline t-ja" lang="ja">情報の価値</span><span class="t-inline t-en" lang="en">Information value</span></a><a href="#chapter-05"><span class="num">05</span><span class="t-inline t-zh" lang="zh-CN">日本商业网络</span><span class="t-inline t-ja" lang="ja">日本のネットワーク</span><span class="t-inline t-en" lang="en">Japan networks</span></a><a href="#chapter-06"><span class="num">06</span><span class="t-inline t-zh" lang="zh-CN">为何推荐</span><span class="t-inline t-ja" lang="ja">勧める理由</span><span class="t-inline t-en" lang="en">Why recommend</span></a><a href="#chapter-07"><span class="num">07</span><span class="t-inline t-zh" lang="zh-CN">何时不打</span><span class="t-inline t-ja" lang="ja">しない選択</span><span class="t-inline t-en" lang="en">When not to play</span></a><a href="#chapter-08"><span class="num">08</span><span class="t-inline t-zh" lang="zh-CN">关系伦理</span><span class="t-inline t-ja" lang="ja">関係の倫理</span><span class="t-inline t-en" lang="en">Human dignity</span></a><a href="#chapter-09"><span class="num">09</span><span class="t-inline t-zh" lang="zh-CN">投资风险</span><span class="t-inline t-ja" lang="ja">投資リスク</span><span class="t-inline t-en" lang="en">Investment risk</span></a><a href="#chapter-10"><span class="num">10</span><span class="t-inline t-zh" lang="zh-CN">相遇的机制</span><span class="t-inline t-ja" lang="ja">出会いの仕組み</span><span class="t-inline t-en" lang="en">How meetings happen</span></a><a href="#chapter-11"><span class="num">11</span><span class="t-inline t-zh" lang="zh-CN">研究结论</span><span class="t-inline t-ja" lang="ja">研究結論</span><span class="t-inline t-en" lang="en">Conclusions</span></a><a href="#chapter-12"><span class="num">12</span><span class="t-inline t-zh" lang="zh-CN">终章</span><span class="t-inline t-ja" lang="ja">終章</span><span class="t-inline t-en" lang="en">Epilogue</span></a><a href="#chapter-13"><span class="num">13</span><span class="t-inline t-zh" lang="zh-CN">来源</span><span class="t-inline t-ja" lang="ja">出典</span><span class="t-inline t-en" lang="en">Sources</span></a></nav><div class="rail-bottom"><span class="microline">SOURCE STATUS</span><span lang="zh-CN" class="t-inline t-zh">全文保留 · 中日英完整切换</span><span lang="ja" class="t-inline t-ja">全文掲載 · 日本語／中文／English</span><span lang="en" class="t-inline t-en">Full text · complete ZH / JA / EN</span><br><span class="microline" style="margin-top:13px">EDITORIAL NOTE</span><span lang="zh-CN" class="t-inline t-zh">本页不加载远程字体、脚本或分析追踪。</span><span lang="ja" class="t-inline t-ja">外部フォント・スクリプト・アクセス解析は使用しない。</span><span lang="en" class="t-inline t-en">No remote fonts, scripts, or tracking are loaded.</span></div></aside><div class="reading-body"><section class="panel" id="executive"><div class="kicker">EXECUTIVE SUMMARY / 30 SEC</div><div class="t-block t-zh" lang="zh-CN"><h2>机会，不等于可以保证的收益</h2><p class="summary-quote">一次发生在高尔夫球场的对话，帮助一名为学费工作的学生认识股票投资。后来股票价格上涨近二十倍，他在收益远超学费需要时卖出。但一个真实而幸运的结果，不应被写成人人可以复制的赚钱方法。</p></div><div class="t-block t-ja" lang="ja"><h2>機会は、利益を保証するものではない</h2><p class="summary-quote">学費のためにゴルフ場で働く学生が、偶然の会話で株式投資を知った。株価はのちに約20倍となり、学費を大きく超えた時点で売却した。しかし、幸運な実体験を誰もが再現できる投資法として語るべきではない。</p></div><div class="t-block t-en" lang="en"><h2>An opportunity is not a guaranteed return</h2><p class="summary-quote">A student working at a golf course to pay tuition learned about stock investing in an unexpected conversation. The share price later rose nearly twentyfold; he sold when its value far exceeded his tuition needs. A fortunate real experience, however, is not a replicable investment strategy.</p></div><div class="kicker" style="margin-top:25px">THREE LENSES / <span lang="zh-CN" class="t-inline t-zh">阅读这篇文章的三个视角</span><span lang="ja" class="t-inline t-ja">三つの読み方</span><span lang="en" class="t-inline t-en">Three ways to read this story</span></div><div class="lenses"><div class="lens"><span class="marker">01</span><strong><span lang="zh-CN" class="t-inline t-zh">亲身经历</span><span lang="ja" class="t-inline t-ja">本人の経験</span><span lang="en" class="t-inline t-en">Personal account</span></strong><p><span lang="zh-CN" class="t-inline t-zh">真实叙述；交易细节未独立核验</span><span lang="ja" class="t-inline t-ja">当事者の説明。取引詳細は独立検証していない</span><span lang="en" class="t-inline t-en">First-person testimony; trading details not independently audited</span></p></div><div class="lens"><span class="marker">02</span><strong><span lang="zh-CN" class="t-inline t-zh">研究证据</span><span lang="ja" class="t-inline t-ja">研究資料</span><span lang="en" class="t-inline t-en">Research evidence</span></strong><p><span lang="zh-CN" class="t-inline t-zh">弱关系与日本CEO高尔夫社交网络</span><span lang="ja" class="t-inline t-ja">弱い紐帯と日本のCEOのゴルフ・ネットワーク</span><span lang="en" class="t-inline t-en">Weak ties and golfing CEO networks in Japan</span></p></div><div class="lens"><span class="marker">03</span><strong><span lang="zh-CN" class="t-inline t-zh">人生与信仰</span><span lang="ja" class="t-inline t-ja">人生と信仰</span><span lang="en" class="t-inline t-en">Life and faith</span></strong><p><span lang="zh-CN" class="t-inline t-zh">尽责、感恩、谦卑；不把投资成功归因于神的应许</span><span lang="ja" class="t-inline t-ja">責任、感謝、謙遜。信仰を投資成功の保証にしない</span><span lang="en" class="t-inline t-en">Responsibility, gratitude and humility; no religious promise of investment returns</span></p></div></div></section><section class="panel" id="scope"><div class="kicker">SCOPE / EVIDENCE AUDIT</div><h2><span lang="zh-CN" class="t-inline t-zh">明确什么已知，什么仍未知</span><span lang="ja" class="t-inline t-ja">分かっていることと、まだ分からないこと</span><span lang="en" class="t-inline t-en">What is known, inferred, and still unknown</span></h2><div class="evidence-wrap"><table class="evidence"><thead><tr><th><span lang="zh-CN" class="t-inline t-zh">证据属性</span><span lang="ja" class="t-inline t-ja">証拠の種類</span><span lang="en" class="t-inline t-en">Evidence class</span></th><th><span lang="zh-CN" class="t-inline t-zh">对应范围及限制</span><span lang="ja" class="t-inline t-ja">内容と限界</span><span lang="en" class="t-inline t-en">Scope and limitation</span></th></tr></thead><tbody><tr><td><span lang="zh-CN" class="t-inline t-zh">作者陈述</span><span lang="ja" class="t-inline t-ja">本人の説明</span><span lang="en" class="t-inline t-en">Author account</span></td><td><span lang="zh-CN" class="t-inline t-zh">在球场工作、听到股票建议、后来买入、股价接近20倍上涨并卖出；没有交易单据用于独立审计。</span><span lang="ja" class="t-inline t-ja">ゴルフ場での仕事、株式の助言、購入、約20倍の株価上昇、売却。取引記録の独立監査はない。</span><span lang="en" class="t-inline t-en">Cleaning work, a stock suggestion, a purchase, an almost twentyfold price rise, and a sale; no independent review of brokerage records.</span></td></tr><tr><td><span lang="zh-CN" class="t-inline t-zh">公开研究</span><span lang="ja" class="t-inline t-ja">公開研究</span><span lang="en" class="t-inline t-en">Published research</span></td><td><span lang="zh-CN" class="t-inline t-zh">日本CEO高尔夫关系与跨网络弱关系的研究；不代表因果保证。</span><span lang="ja" class="t-inline t-ja">日本CEOとゴルフ、弱い紐帯の研究。結果を保証する因果関係ではない。</span><span lang="en" class="t-inline t-en">Studies of golf and CEO ties in Japan and cross-network weak ties; no guaranteed causal effect.</span></td></tr><tr><td><span lang="zh-CN" class="t-inline t-zh">条件性推论</span><span lang="ja" class="t-inline t-ja">条件付きの推論</span><span lang="en" class="t-inline t-en">Conditional inference</span></td><td><span lang="zh-CN" class="t-inline t-zh">接触不同信息圈可能拓展选择，但并不必然带来经济收益。</span><span lang="ja" class="t-inline t-ja">異なる情報環境との接触は選択肢を広げうるが、経済的利益を約束しない。</span><span lang="en" class="t-inline t-en">New information environments may widen choices, without ensuring financial returns.</span></td></tr><tr><td><span lang="zh-CN" class="t-inline t-zh">尚未验证</span><span lang="ja" class="t-inline t-ja">未検証</span><span lang="en" class="t-inline t-en">Not established</span></td><td><span lang="zh-CN" class="t-inline t-zh">高尔夫是否比其他交流方式更有效、平均净收益如何，均没有足够证据。</span><span lang="ja" class="t-inline t-ja">ゴルフが他の活動より有効か、平均純収益があるかは判断できない。</span><span lang="en" class="t-inline t-en">Whether golf beats other social activities, or delivers positive average net returns, is not demonstrated.</span></td></tr></tbody></table></div><p class="source-note"><span lang="zh-CN" class="t-inline t-zh">来源沿用作者上一版研究稿；本次为网页化整理，未对外部引用进行新的实时核查。</span><span lang="ja" class="t-inline t-ja">出典は前稿から継承。今回はウェブページ化を目的とし、外部資料のリアルタイム再検証は行っていない。</span><span lang="en" class="t-inline t-en">References are retained from the source manuscript; external works were not reverified in this page-conversion task.</span></p></section><article id="report-article" aria-label="Full report"><section class="chapter chapter-00" id="chapter-00"><div class="chapter-id">CHAPTER 00 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>00｜序言：那位在高尔夫球场遇见的老人</h2>
+<p>刚来到日本的时候，我还是一名学生。</p>
+<p>那时，学费对我而言是一笔不小的负担。</p>
+<p>为了完成学业，我在一家高尔夫球场做清洁工作。只要有上班的机会，我通常都会去。</p>
+<p>当时的想法很简单。既然需要学费，就应该认真工作，尽可能把钱攒下来。那是我当时能够想到、也能够实际去做的事情。</p>
+<p>球场里每天都有不同的客人。其中有一位老人，我偶尔会与他聊上几句。</p>
+<p>因为他经常看见我在工作，有一天便问我：为什么你这么拼命上班？好像每次来都能见到你。</p>
+<p>我告诉他，因为我要赚学费。</p>
+<p>听完之后，他给了我一个意想不到的建议。他提到一只股票，并告诉我，或许不需要这样一直辛苦工作，过不了多久，学费的问题就可能得到解决。</p>
+<p>今天回想起来，那只是一段发生在工作场所的普通交谈。但对当时的我来说，谈话的内容却很不寻常。</p>
+<p>那时我主要熟悉的是通过工作获得工资。而他谈论的，是另一种经济活动：通过持有股票，参与企业价值的变化，并承担相应的投资风险。</p>
+<p>后来，我真的买入了那只股票。那只股票随后上涨了将近二十倍。</p>
+<p>当它的价值已经远远超过我所需要的学费时，我选择卖出。学费有了，而且还有相当充足的剩余。</p>
+<p>这件事发生以后，我对财富、工作和投资有了新的认识。</p>
+<p>但随着时间过去，我也越来越清楚地意识到：<strong>那次经历中，有太多事情并不在我的掌握之中。</strong></p>
+<p>我没有安排那位老人来到球场。没有预先知道他会与我谈起股票。更没有能力保证那只股票后来一定会上涨。</p>
+<p>我当时能做的，是认真面对自己的学业和工作，并在遇到新的信息时作出选择。至于结果，却远远超出了我原先的预料。</p>
+<p>作为基督徒，我愿意怀着感恩的心回望这段经历。我相信人的生命并不完全掌握在自己手中，明天也不是单凭自己的筹划和努力就能够决定的。</p>
+<p>但我同样不愿意把一笔投资的成功，简单解释为神对某种投资方法的保证。股票有风险，市场有不确定性。一次令人感恩的经历，并不意味着同样的事情一定会再次发生。</p>
+<p>真正留在我心里的，是那个原本非常普通的相遇。</p>
+<p><strong>我们可以认真做好眼前的事情，却无法预先知道，明天会遇见谁，又会因为什么而看见过去从未注意过的道路。</strong></p>
+<p>这也是我后来开始关注高尔夫、人际关系与商业信息交流的原因。</p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>00｜序章：ゴルフ場で出会った年配の男性</h2>
+<p>日本に来たばかりの頃、私はまだ学生だった。学費は当時の私にとって、決して小さくない負担だった。</p>
+<p>学業を続けるため、私はゴルフ場で清掃の仕事をしていた。勤務できる日があれば、できるだけ出勤するようにしていた。</p>
+<p>考えていたことは単純だった。学費が必要なのだから、まじめに働いて、できるだけお金を貯めよう。それが当時の私に思いつき、実際にできることだった。</p>
+<p>ゴルフ場には毎日さまざまなお客様が訪れていた。その中に、ときどき言葉を交わす年配の男性がいた。</p>
+<p>何度も働いている姿を見かけていたからだろう。ある日、その方から「どうしてそんなに一生懸命働いているの？ 来るたびに君を見かける気がする」と尋ねられた。</p>
+<p>私は学費を稼ぐためだと答えた。</p>
+<p>すると、思いがけない提案をしてくれた。ある株式の名前を挙げ、そこまで無理をして働かなくても、そう遠くないうちに学費の問題が解決するかもしれない、と話してくれたのだ。</p>
+<p>今振り返れば、職場で交わしたごく普通の会話にすぎない。しかし、当時の私にとって、その内容は新鮮だった。</p>
+<p>私がよく知っていたのは、働いて賃金を得るという仕組みだった。その方が語ったのは、株式を保有することで企業価値の変化に参加し、同時に投資リスクも負う、別の経済活動だった。</p>
+<p>その後、私は実際にその株式を購入した。そして株価は、やがておよそ20倍近くまで上昇した。</p>
+<p>保有株の価値が必要な学費をはるかに超えた時点で、私は売却した。学費を賄うことができ、それでも十分なお金が残った。</p>
+<p>この出来事は、お金、仕事、投資についての私の考え方を変えるきっかけとなった。</p>
+<p>しかし、時間がたつにつれ、もう一つのことがはっきりしてきた。<strong>あの経験には、自分の力ではどうにもできなかったことが、あまりにも多かった。</strong></p>
+<p>あの方がゴルフ場に来る日を私が決めたわけではない。株の話をしてくれることを前もって知っていたわけでもない。その株価が必ず上がると保証できたはずもない。</p>
+<p>当時の私にできたのは、学業と仕事に向き合い、新しい情報に出会ったときに自分で判断することだった。その結果は、想像を大きく超えていた。</p>
+<p>クリスチャンとして、私はこの経験を感謝をもって振り返りたい。人生のすべてが自分の手の中にあるわけではなく、計画や努力だけで明日を確かなものにはできないと信じている。</p>
+<p>同時に、一度の投資成功を、神様が特定の投資手法を保証してくださった証しのように扱うつもりもない。株式にはリスクがあり、市場は不確実だ。感謝すべき経験をしたからといって、同じ結果が繰り返されるとは限らない。</p>
+<p>心に残っているのは、むしろあの何気ない出会いだ。</p>
+<p><strong>目の前の務めを誠実に果たすことはできる。しかし明日、誰と出会い、その出会いを通してどのような道が見えてくるかは、前もって知ることができない。</strong></p>
+<p>私が後にゴルフ、人間関係、ビジネスにおける情報交換に関心を持った理由は、ここにある。</p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>00 | Prologue: The elderly man I met at a golf course</h2>
+<p>When I first arrived in Japan, I was a student. Tuition was a considerable burden for me at that time.</p>
+<p>To continue my studies, I worked cleaning a golf course. Whenever a shift was available, I would usually take it.</p>
+<p>My thinking was straightforward: I needed to pay tuition, so I should work diligently and save as much as possible. That was the course of action I knew and could actually take.</p>
+<p>Different guests came to the course each day. Among them was an elderly gentleman with whom I sometimes exchanged a few words.</p>
+<p>Because he often saw me working, one day he asked why I worked so hard. It seemed, he said, that almost every time he visited, I was there.</p>
+<p>I told him I needed to earn my tuition.</p>
+<p>He then made a suggestion I had not expected. He mentioned a particular stock and told me that perhaps I did not need to keep working quite so hard; before long, it might be enough to solve the tuition problem.</p>
+<p>Looking back, it was an ordinary conversation in a workplace. To me at the time, however, its substance was extraordinary.</p>
+<p>I was familiar with earning wages through work. He was speaking about a different economic activity: owning shares, participating in changes in a company's value, and taking the investment risks that came with it.</p>
+<p>I did buy the stock. Later, its price rose by nearly twentyfold.</p>
+<p>When its value far exceeded what I needed for tuition, I sold. Tuition was covered, with a substantial amount left over.</p>
+<p>That experience changed how I thought about work, money, and investing.</p>
+<p>Yet as time passed, I also came to see something more clearly: <strong>so much of what happened was beyond my control.</strong></p>
+<p>I had not arranged for that man to come to the course. I had no advance knowledge that he would discuss stocks with me. I certainly could not guarantee that the share price would rise.</p>
+<p>What I could do was take my studies and work seriously, and make a decision when new information reached me. The outcome went far beyond anything I had expected.</p>
+<p>As a Christian, I look back with gratitude. I believe that human life is not entirely in our hands, and tomorrow cannot be secured by planning and hard work alone.</p>
+<p>At the same time, I do not want to interpret a profitable investment as God's guarantee of any particular investment method. Stocks involve risk and markets are uncertain. An experience for which I am grateful does not imply that the same result will happen again.</p>
+<p>What has stayed with me is that otherwise unremarkable encounter.</p>
+<p><strong>We can attend faithfully to what is before us today without knowing whom we will meet tomorrow—or what new path that meeting may help us notice.</strong></p>
+<p>That is why I later became interested in golf, human relationships, and the exchange of commercial information.</p>
+</div></section><section class="chapter" id="chapter-01"><div class="chapter-id">CHAPTER 01 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>01｜机会成本：看得见的付出，与看不见的选择</h2>
+<p>机会成本（Opportunity Cost）是经济学中的一个基本概念。当我们选择一件事情，就意味着放弃了同一时间内其他可行的选择。严格地说，机会成本是所放弃的可行选择中，价值最高的那一个。</p>
+<p>例如，一个人周末拥有四个小时。他可以工作、休息、学习、陪伴家人，也可以打一场高尔夫。无论选择哪一种，都要放弃其他选择所带来的部分价值。</p>
+<p>因此，参加高尔夫绝不是没有成本的事情。球场费用、交通、装备、时间，以及无法用于其他事务的机会，都应当认真考虑。</p>
+<p>不过，我想进一步研究一个比较容易被忽略的问题：<strong>如果一个人根本不知道某些选择存在，他又该如何理解自己的机会成本？</strong></p>
+<p>学生时代的我知道，可以通过增加工作时间获得更多工资。但对于企业、股票、资本和长期投资，我当时了解得很有限。那并不意味着工作这条道路有什么错误。靠劳动获得收入，本身就是正当而有价值的事情。</p>
+<p>问题在于，我能够考虑的选择相对有限。</p>
+<p>当一个人长期处于相似的信息环境中，他可能逐渐习惯用同一种方法理解问题。于是，面对经济压力，他首先想到的可能总是增加工作时间；面对职业发展，可能只想到更换工作；面对财富积累，可能只想到提高工资。</p>
+<p>这些都可能是合理的选择，但它们未必是所有选择。</p>
+<p>从严格的经济学定义来说，尚未被认识到的机会，无法直接作为已经确定的机会成本计算。但从信息经济学的角度，它提醒我们：<strong>信息环境可能影响一个人能够识别哪些备选方案。</strong></p>
+<p>而当备选方案受到限制时，个人的决策空间也可能受到限制。这正是跨圈层交流值得研究的原因。</p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>01｜機会費用：見える負担と、見えない選択肢</h2>
+<p>機会費用（Opportunity Cost）は経済学の基本概念である。何かを選ぶことは、同じ時間や資源を使うほかの実行可能な選択肢を諦めることでもある。厳密には、諦めた選択肢のうち最も価値の高いものが機会費用となる。</p>
+<p>例えば、週末に4時間の自由時間があるとしよう。仕事、休息、勉強、家族との時間、ゴルフなどに使える。どれを選んでも、ほかの選択肢がもたらしたかもしれない価値の一部を手放すことになる。</p>
+<p>したがって、ゴルフに費用がかからないということはない。プレー代、交通費、道具代、時間、そしてその時間にできなくなる別の活動を考える必要がある。</p>
+<p>だが、私にはもう一つ気になる問いがある。<strong>そもそも存在を知らない選択肢について、人はどのように機会費用を考えられるのだろうか。</strong></p>
+<p>学生時代の私は、働く時間を増やせば賃金が増えることを知っていた。一方、企業、株式、資本、長期投資についての知識は限られていた。だからといって、働く道が間違っていたわけではない。労働によって収入を得ることは、正当で価値のある営みだ。</p>
+<p>問題は、私が考えられる選択肢が少なかったことである。</p>
+<p>似た情報環境に長くいると、人はさまざまな問題を同じ方法で解こうとしがちだ。お金に困れば勤務時間を増やす。仕事の将来を考えれば転職を思い浮かべる。資産形成を考えれば昇給を目指す。</p>
+<p>それぞれ合理的な選択かもしれない。しかし、選択肢はそれだけとは限らない。</p>
+<p>厳密な経済学では、まだ認識していない機会を、既知の機会費用としてそのまま数値化することはできない。それでも情報経済学の視点から見れば、<strong>どの選択肢に気づけるかは、その人を取り巻く情報環境に左右される</strong>、という問題が浮かぶ。</p>
+<p>見えている選択肢が限られれば、判断の範囲も限られうる。異なる社会的・職業的な世界との交流を研究する意義は、ここにある。</p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>01 | Opportunity cost: visible sacrifices and unseen alternatives</h2>
+<p>Opportunity cost is a basic idea in economics. Choosing one action means giving up other feasible uses of the same time or resources. More precisely, it is the value of the best feasible alternative forgone.</p>
+<p>Imagine someone has four free hours on a weekend. They could work, rest, study, spend time with family, or play golf. Whichever they choose, they give up at least some of what another choice might have offered.</p>
+<p>Golf, then, is never costless. Green fees, transport, equipment, time, and the activities displaced by it all deserve consideration.</p>
+<p>But a less obvious question interests me: <strong>how do we think about opportunity cost when we do not even know certain alternatives exist?</strong></p>
+<p>As a student, I knew that working more hours could bring in more wages. My knowledge of businesses, equities, capital, and long-term investment was limited. This did not make work a mistaken path. Income earned through labour is legitimate and valuable in its own right.</p>
+<p>The issue was that the set of alternatives I could consider was narrow.</p>
+<p>People who remain in similar information environments may become accustomed to applying the same solutions to different problems. Under financial pressure, they think first about longer working hours; for career development, perhaps only changing jobs; for wealth accumulation, perhaps only earning a higher salary.</p>
+<p>These may all be reasonable responses. They are not necessarily the only responses.</p>
+<p>Under the strict economic definition, an opportunity not yet identified cannot simply be entered as a known, measurable opportunity cost. From the standpoint of information economics, however, it reminds us that <strong>our information environment can affect which alternatives we are able to recognize.</strong></p>
+<p>When the alternatives we can see are limited, our decision space may also be limited. That is one reason contact across social and professional circles merits study.</p>
+</div></section><section class="chapter" id="chapter-02"><div class="chapter-id">CHAPTER 02 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>02｜努力是一份责任，却不是掌握明天的能力</h2>
+<p>回顾那段经历，我不认为应该把它写成一个人凭借努力改变命运的故事。我当时努力工作，是因为需要交学费。认真履行自己的责任，是当时应当做的事情。</p>
+<p>但后来发生的结果，并不是劳动时间增加以后自然产生的回报。两者之间，存在一次我无法预先安排的相遇。</p>
+<p><strong>努力是我们能够承担的责任，结果却不完全由我们决定。</strong></p>
+<p>一个人可以认真学习，却不能保证考试一定成功；可以尽心经营企业，却不能保证市场永远有利；可以谨慎研究投资，却不能保证未来一定获得回报；可以用心建立人际关系，却不能要求别人必须帮助自己。</p>
+<p>这些并不意味着努力没有意义。相反，正因为不知道明天会如何，我们才更应当珍惜今天被交托给自己的事情。</p>
+<p>只是，我们不应将尽责误认为能够控制未来。对我而言，信仰使我更加愿意承认自己的有限。</p>
+<p>我们可以计划，但不必把计划当成对未来的保证；可以追求成长，但没有理由因此轻看处境不同的人；可以感谢所得到的机会，也应该记得，有许多人同样勤奋、同样善良，却未必经历相同的结果。</p>
+<p><strong>一个人的经济成功，不能被当作衡量其价值、信仰或努力程度的尺度。</strong></p>
+<p>因此，这份报告并不试图证明努力能够带来幸运。它只是想说明，在认真生活的过程中，有些相遇可能让我们看见不同的世界。而这样的机会，值得怀着感恩与谨慎的态度对待。</p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>02｜努力は責任であって、明日を支配する力ではない</h2>
+<p>あの経験を「努力によって自分の運命を変えた物語」として書くべきではないと思う。私が懸命に働いていたのは、学費を払う必要があったからだ。責任をまじめに果たすことは、当時の私がすべきことだった。</p>
+<p>その後の結果は、勤務時間を増やせば自動的に得られる報酬ではなかった。仕事と結果の間には、自分では計画できなかった一つの出会いがあった。</p>
+<p><strong>努力する責任は負える。しかし、結果のすべてを自分で決めることはできない。</strong></p>
+<p>一生懸命勉強しても必ず合格するとは限らない。誠実に事業を営んでも市場が常に味方するわけではない。慎重に投資を研究しても利益が約束されるわけではない。人間関係を大切にしても、相手に助けを求める権利が生まれるわけではない。</p>
+<p>だからといって努力に意味がないのではない。明日が分からないからこそ、今日託されている責任を大切にしたい。</p>
+<p>ただ、責任を果たすことと未来を支配することを混同してはいけない。信仰は、自分の限界を認めることを私に教えてくれる。</p>
+<p>計画を立てることはできても、それを未来の保証にはできない。成長を目指しても、違う境遇の人を見下す理由にはならない。機会に感謝しつつ、同じように勤勉で善良な人でも、同じ結果を経験しないことがあると忘れてはならない。</p>
+<p><strong>経済的成功は、人の価値、信仰の深さ、努力の程度を測る物差しではない。</strong></p>
+<p>この報告は、努力すれば幸運が訪れると証明するものではない。責任を果たして生きる日々の中で、ときに未知の世界を見せてくれる出会いがあり、その機会に感謝と慎重さをもって向き合いたいという研究である。</p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>02 | Diligence is a responsibility, not control over tomorrow</h2>
+<p>I do not think my story should be presented as one of someone who changed his destiny through sheer effort. I worked hard because tuition had to be paid. Taking that responsibility seriously was the right thing for me to do then.</p>
+<p>What happened later was not an automatic reward for putting in more hours. Between the work and the result came an encounter I could not have planned.</p>
+<p><strong>We are responsible for the effort we can give; the results are not entirely ours to determine.</strong></p>
+<p>A person can study conscientiously and still not be assured of passing an examination. Someone may manage a business diligently without knowing how the market will develop. Investors can research prudently without a guaranteed return. We can care for relationships without being entitled to anyone else's help.</p>
+<p>None of this makes diligence meaningless. Precisely because tomorrow is uncertain, we have reason to value the responsibilities entrusted to us today.</p>
+<p>But fulfilling a duty should not be mistaken for control over the future. For me, faith makes it easier to acknowledge my own limits.</p>
+<p>We can plan without treating our plans as promises. We can seek to grow without looking down on people in different circumstances. We can be grateful for opportunities while remembering that many people are equally hardworking and kind, yet never receive the same outcome.</p>
+<p><strong>Economic success is not a measure of a person's worth, faith, or diligence.</strong></p>
+<p>This report therefore does not attempt to prove that hard work produces good fortune. It explores how, while living responsibly, some encounters can introduce us to worlds we had not seen—and why they deserve gratitude and caution alike.</p>
+</div></section><section class="chapter" id="chapter-03"><div class="chapter-id">CHAPTER 03 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>03｜为什么偏偏是在高尔夫球场？</h2>
+<p>值得注意的是，那次交流并没有发生在正式的投资讲座或金融机构里。它发生在一家高尔夫球场。而我当时的工作，是清洁卫生。</p>
+<p>这件事让我意识到，高尔夫除了是一项运动，在日本某些商业环境中，也可能具有特殊的社交意义。</p>
+<h3>3.1 较长的共同时间</h3>
+<p>一场18洞高尔夫通常需要数小时。与时间有限的正式会议不同，参与者不必始终围绕某个议题交谈。谈话可能从天气、工作、生活开始，逐渐涉及行业、经营和个人经历。</p>
+<p>这种非正式的交流环境，可能使一些话题更容易自然展开。但这只是创造交流条件，并不保证交流内容具有商业价值。</p>
+<h3>3.2 重复接触，可能使陌生人逐渐熟悉</h3>
+<p>在球场工作时，我并没有主动寻找投资机会。只是因为经常在那里上班，那位老人多次看见我。后来，我们才有了进一步的交谈。</p>
+<p>这种重复接触，在社会关系研究中具有一定意义。人与人通常不会在第一次见面时就建立充分的信任。而在持续接触中，双方可能逐渐了解彼此。</p>
+<p>不过，我们必须区分熟悉与可信。一个人经常出现、谈吐亲切，并不意味着他的投资判断一定正确。球场上的相识，也不能替代商业合作中的必要调查。</p>
+<h3>3.3 不同社会背景的人，可能在同一个环境中相遇</h3>
+<p>那时，我不是球场会员，也不是来参加商业社交的企业经营者。我只是在那里工作。但我仍然与一位原本不属于自己日常社交圈的人发生了交流。</p>
+<p>这种经历使我意识到，人际接触有时并不完全受既有身份的限制。当然，这不代表所有人都拥有相同的交流机会。商业俱乐部、会员制度、经济条件及社会关系，仍然可能形成现实门槛。</p>
+<p>但至少我的经历说明，跨越不同背景的交流，可能发生在非常普通的生活场景中。这也提醒我们，不应轻看任何一种工作，更不应以职业身份判断一个人是否值得尊重。</p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>03｜なぜ、よりによってゴルフ場だったのか</h2>
+<p>あの会話が金融機関や投資セミナーではなく、ゴルフ場で生まれたことは興味深い。そして私は、そこで清掃の仕事をしていた。</p>
+<p>この経験から、ゴルフはスポーツであるだけでなく、日本の一部のビジネス環境では独特の交流の場でもあると気づいた。</p>
+<h3>3.1 長い時間を共有することで会話の余地が生まれる</h3>
+<p>18ホールのラウンドには通常、数時間を要する。議題と時間が決まった会議と違って、参加者は終始同じ話題を話す必要がない。天気や暮らしの話から、仕事、業界、経営、個人的な経験へと自然に話題が移ることもある。</p>
+<p>非公式な環境は会話のきっかけを作りやすいかもしれない。ただし、それは交流の可能性であり、有益な情報を保証するものではない。</p>
+<h3>3.2 繰り返し会うことで、見知らぬ人が顔見知りになる</h3>
+<p>私はゴルフ場で投資情報を探していたわけではなかった。ただ、よく出勤していたため、その方は何度も私を見かけた。それから少し踏み込んだ会話が生まれた。</p>
+<p>社会関係の研究において、反復的な接触には一定の意味がある。初対面で十分な信頼が生まれることは少ないが、繰り返し会ううちに相手を知ることがある。</p>
+<p>しかし、親しみと信用は別だ。感じがよく、いつも顔を合わせるからといって、投資判断が正しいとは限らない。ゴルフ場での知り合いというだけで、取引先の調査を省くことはできない。</p>
+<h3>3.3 異なる社会的背景の人が同じ場所で出会う</h3>
+<p>当時の私は会員でも、ビジネス交流に来た経営者でもなかった。仕事でそこにいただけだ。それでも、日常の交友関係にはいなかった人と話すことができた。</p>
+<p>人との接触は、立場だけですべて決まるとは限らない。ただし、誰もが同じ機会を持つわけではない。会員制度、経済力、既存の人脈や社会的地位は、現実の壁になりうる。</p>
+<p>それでも、異なる背景を持つ人同士の会話が、ごく普通の暮らしの場で生まれることはある。どんな仕事も軽んじず、職業によって人への敬意を決めないことも大切だ。</p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>03 | Why did it happen at a golf course?</h2>
+<p>It is striking that this conversation did not take place at a financial institution or a formal investment seminar. It happened at a golf course, where my job was cleaning.</p>
+<p>That experience made me aware that, beyond being a sport, golf can have a particular social role in some Japanese business settings.</p>
+<h3>3.1 Time together creates room for conversation</h3>
+<p>An eighteen-hole round normally takes several hours. Unlike a meeting with a tightly defined agenda, players do not need to discuss the same subject throughout. Conversation can move naturally from weather and everyday life to work, industries, business, and personal experience.</p>
+<p>This setting may make certain discussions easier to begin. It creates a possibility of exchange; it does not ensure useful commercial information.</p>
+<h3>3.2 Repeated contact can turn strangers into acquaintances</h3>
+<p>I was not looking for investment tips while working at the course. Because I was there so often, the gentleman saw me repeatedly. Only later did we have a more substantial conversation.</p>
+<p>Repeated encounters matter in the study of social ties. Deep trust rarely forms on a first meeting, but people may get to know one another over time.</p>
+<p>Still, familiarity is not reliability. Someone's presence and friendly manner do not establish sound investment judgment. A golf-course acquaintance cannot replace due diligence in a business transaction.</p>
+<h3>3.3 Different social backgrounds can meet in the same space</h3>
+<p>I was not a member of the club or an executive attending a networking event. I was there to work. Yet I spoke with someone outside my everyday social circle.</p>
+<p>It showed me that contact is not always completely determined by social position. This does not mean everyone enjoys equal access. Club memberships, money, established relationships, and social status can impose real barriers.</p>
+<p>My experience does show that a conversation across different backgrounds can occur in an ordinary setting. We should neither look down on any kind of work nor judge who deserves respect by occupational status.</p>
+</div></section><section class="chapter" id="chapter-04"><div class="chapter-id">CHAPTER 04 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>04｜信息的价值，往往取决于接收者原本知道什么</h2>
+<p>那位老人告诉我的股票，并不一定属于市场上的秘密。它可能是其他投资者早已知道的一家公司。但对当时的我而言，它带来的是一种新的思考方向。</p>
+<p><strong>信息是否有价值，不仅取决于信息本身，也取决于接收者此前的知识与处境。</strong></p>
+<p>同样一句话，对不同的人可能产生完全不同的影响。一位长期研究股票的人，可能将它视为一条普通的投资意见；而对一名刚接触资本市场的学生来说，它可能成为第一次理解股票所有权的契机。</p>
+<p>社会学家马克·格兰诺维特在1973年提出的“弱关系的力量”（The Strength of Weak Ties），为这一现象提供了理论框架。较弱的社会联系，有时连接着不同的信息网络，因此可能带来熟人圈中不常见的消息。</p>
+<p>后续相关实证研究也发现，在某些条件下，跨越不同社交网络的联系能够促进就业机会的流动。但这并不意味着弱关系带来的信息一定更准确，更不能认为陌生人的投资建议比专业研究更可靠。</p>
+<p><strong>人们所处的信息网络不同，所接触的知识、问题与机会也可能不同。</strong></p>
+<p>因此，适度拓宽交往范围，有助于减少对单一信息来源的依赖。但无论信息来自什么人，仍然需要判断和核实。</p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>04｜情報の価値は、受け手がすでに何を知っているかで変わる</h2>
+<p>その方の教えてくれた銘柄は、市場の秘密だったとは限らない。ほかの投資家にはよく知られた会社だったかもしれない。しかし、当時の私には新しい考え方をもたらした。</p>
+<p><strong>情報の価値は、その内容だけでなく、受け手の知識と置かれた状況によっても変わる。</strong></p>
+<p>同じ一言でも、長年株を研究してきた人にはありふれた意見かもしれない。資本市場を初めて知る学生には、株式を通じた企業所有という考えに触れるきっかけとなりうる。</p>
+<p>社会学者マーク・グラノヴェッターの1973年の論文『弱い紐帯の強さ』（The Strength of Weak Ties）は、これを考えるための理論的な枠組みを与える。弱いつながりは、自分とは異なる情報ネットワークに通じ、親しい仲間の間では流れない情報を運ぶことがある。</p>
+<p>その後の実証研究でも、一定の条件下で、異なるネットワークを結ぶ関係が転職などの機会を促すことが確認されている。しかし、弱いつながりから得た情報が必ず正しいわけではない。見知らぬ人の株の勧めが、専門的な調査より信頼できるということでもない。</p>
+<p><strong>人が属する情報ネットワークが違えば、触れる知識、問題、可能性も違ってくる。</strong></p>
+<p>交流の幅を広げれば、単一の情報源に依存しにくくなるかもしれない。ただし、誰から聞いた情報であっても、検討と確認が必要である。</p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>04 | Information has different value depending on what we already know</h2>
+<p>The stock the gentleman mentioned was not necessarily a market secret. It may have been a company already familiar to other investors. For me, it suggested a new way of thinking.</p>
+<p><strong>The value of information depends not only on its content, but also on the recipient's prior knowledge and situation.</strong></p>
+<p>The same sentence can affect different people differently. For someone who has studied stocks for years, it might be an ordinary investment opinion. For a student encountering capital markets for the first time, it might introduce the very idea of ownership through shares.</p>
+<p>Mark Granovetter's 1973 theory of <em>The Strength of Weak Ties</em> offers one framework. Looser social contacts sometimes connect us to different information networks and can bring news that rarely circulates among our close friends.</p>
+<p>Later empirical research also finds, under certain conditions, that ties across networks can facilitate job mobility. This does not mean information from weak ties is necessarily more accurate—or that a stranger's stock suggestion is more dependable than rigorous research.</p>
+<p><strong>Different information networks expose people to different knowledge, questions, and possibilities.</strong></p>
+<p>Broadening the range of people we speak with can help reduce dependence on one source. But information still needs to be examined and checked, regardless of who provides it.</p>
+</div></section><section class="chapter" id="chapter-05"><div class="chapter-id">CHAPTER 05 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>05｜日本商业社会中的高尔夫关系网络</h2>
+<p>高尔夫与商业关系的联系，并不完全来自个人经验。2024年发表于《Labour Economics》的研究《Golfing CEOs》，利用日本企业经营者的兴趣爱好及企业间交易网络数据，研究高尔夫与商业联系之间的关系。</p>
+<p>研究发现，喜欢打高尔夫的男性CEO，与其他男性CEO领导的企业之间存在更紧密的交易联系；但女性CEO参与高尔夫，并没有获得同样程度的男性商业网络优势。</p>
+<p>这项研究至少告诉我们两件事：第一，在日本的部分商业环境中，高尔夫与企业之间的非正式关系网络确实存在关联；第二，这种网络并不是对每一位参与者都同样开放。</p>
+<p>但研究并没有证明打高尔夫能够保证获得商业机会，也没有证明打高尔夫能够提高投资收益，更没有证明人们只要花钱进入高端俱乐部，就能得到优秀经营者的帮助。</p>
+<p>因此，我并不认为高尔夫是一种神奇的商业捷径。它更像是一种可能帮助人们建立关系、交换经验的环境。能否从中获得有意义的交流，还受到许多因素影响，包括人与人之间的尊重、共同兴趣、专业互补，以及长期形成的信任。</p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>05｜日本のビジネス社会とゴルフの人的ネットワーク</h2>
+<p>ゴルフと商取引の関係は、個人的な経験だけで語られているわけではない。2024年に『Labour Economics』に掲載された『Golfing CEOs』は、日本の経営者の趣味と企業間取引ネットワークのデータを用いて、この関係を研究した。</p>
+<p>研究では、ゴルフをする男性CEOは、ほかの男性CEOが率いる企業との取引上のつながりが強い傾向にあった。一方、女性CEOがゴルフに参加しても、男性中心の取引ネットワークへのアクセスに同程度の効果は確認されなかった。</p>
+<p>そこから少なくとも二つのことが読み取れる。第一に、日本の一部のビジネス環境では、ゴルフと非公式な取引ネットワークに関連がある。第二に、そのネットワークはすべての人に等しく開かれているわけではない。</p>
+<p>ただし、この研究は、ゴルフが取引を保証するとも、投資収益を高めるとも、高級クラブに入れば有力な経営者から支援を得られるとも証明していない。</p>
+<p>私はゴルフを魔法のような成功への近道とは考えない。関係を築き、経験を交換しうる一つの場にすぎない。そこから何が生まれるかは、相互の敬意、共通の関心、専門性の補完、時間をかけた信頼などに左右される。</p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>05 | Golf and informal business networks in Japan</h2>
+<p>The relationship between golf and business ties is not based on anecdotes alone. <em>Golfing CEOs</em>, published in <em>Labour Economics</em> in 2024, used data on Japanese executives' hobbies and firm-to-firm transaction networks to study the connection.</p>
+<p>The researchers found that male CEOs who play golf have stronger transaction links with firms led by other male CEOs. Female CEOs, however, did not appear to gain the same access to male-led business networks from golfing.</p>
+<p>This suggests at least two things. First, golf is associated with informal transaction networks in some Japanese business contexts. Second, the network does not open equally for everyone.</p>
+<p>The study does not show that golfing guarantees deals, improves investment returns, or ensures that paying for admission to an exclusive club will lead to help from successful businesspeople.</p>
+<p>I therefore do not regard golf as a magical commercial shortcut. It is a setting in which relationships and experience may be exchanged. What emerges depends on many things: respect, shared interests, complementary expertise, and trust built over time.</p>
+</div></section><section class="chapter" id="chapter-06"><div class="chapter-id">CHAPTER 06 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>06｜为什么我愿意推荐人们接触高尔夫？</h2>
+<p>如果今天有人问我，为什么值得了解或适度参与高尔夫，我不会告诉他：因为那里有很多有钱人。我也不会告诉他：因为那里可能有人推荐能够大涨的股票。</p>
+<p>这样的理由既不可靠，也容易让人带着错误的期待进入人际关系。我愿意推荐高尔夫，主要基于三个原因。</p>
+<h3>6.1 它可能使我们接触不同的人</h3>
+<p>在日本，部分企业经营者、专业人士和行业从业者习惯通过高尔夫维持交流。如果一个人的职业或研究领域与这些群体有交集，那么了解这项运动，可能降低日后正常社交的障碍。</p>
+<p>但这不意味着应该刻意接近具有财富或地位的人。真正有意义的关系，应当建立在彼此尊重和自然交流的基础上。</p>
+<h3>6.2 它提供了一种远离正式会议的交流环境</h3>
+<p>许多时候，人们在办公室中谈论的是工作任务。而在运动或日常活动中，交谈可能涉及更广泛的经历与想法。</p>
+<p>一位企业经营者的长期经验，可能使年轻人重新理解经营的困难；一位退休人士的生活经历，可能让人重新思考时间和家庭的意义；一位普通工作人员的经历，也同样可能给经营者带来新的理解。</p>
+<p>信息交流不应被理解成只有社会地位较高的人向其他人提供价值。每个人的生活都包含值得倾听的经验。</p>
+<h3>6.3 它提醒我们不要只生活在熟悉的圈子里</h3>
+<p>人很容易习惯与自己经历相似的人交流。这本身没有问题。亲近的家人、朋友、同事和教会群体，都可能提供重要的支持。</p>
+<p>但我们也可以保持开放，在合适的场合接触不同职业、年龄与生活背景的人。并不是为了追求更高的社会地位，而是为了更加谦卑地认识到：<strong>自己对世界的理解始终有限，别人可能有我们尚未接触过的经验。</strong></p>
+<p>这也是我认为高尔夫值得了解的主要原因。</p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>06｜それでも私がゴルフに触れることを勧める理由</h2>
+<p>今、なぜゴルフを知っておく価値があるのかと聞かれても、「お金持ちがいるから」とは答えない。「急騰する株を教えてもらえるかもしれないから」とも答えない。</p>
+<p>そのような期待は確かではなく、人間関係を損得勘定から始めることになりかねない。私が勧める理由は、もっと控えめな三つのことだ。</p>
+<h3>6.1 自分とは違う人に出会う可能性がある</h3>
+<p>日本では、経営者、専門家、業界関係者の一部がゴルフを通じて交流を続けている。自分の仕事や研究と彼らの領域が重なるなら、ゴルフを知ることが自然な交流の助けになる場合がある。</p>
+<p>それでも、資産や地位だけを目的に人に近づくべきではない。意味のある関係は、互いの敬意と自然な会話の上に築かれる。</p>
+<h3>6.2 会議とは違う会話の場になる</h3>
+<p>職場では業務の話が中心になりやすい。運動や日常の活動では、もっと幅広い人生経験を話すことがある。</p>
+<p>経営者の長年の経験が若い人に経営の難しさを教えることもあれば、引退した人の話が時間や家族について考えるきっかけになることもある。サービス業で働く人の経験が、経営者の見方を変えることもある。</p>
+<p>知識は地位の高い人から一方的に与えられるものではない。誰の人生にも、耳を傾ける価値のある経験がある。</p>
+<h3>6.3 慣れた世界だけに閉じこもらないため</h3>
+<p>自分と似た経験を持つ人と過ごすのは自然だ。家族、友人、職場の仲間、教会の共同体は大切な支えになる。そこに問題はない。</p>
+<p>それでも、適切な機会には職業も年齢も背景も異なる人の話に心を開くことができる。地位を求めるためではなく、<strong>自分の世界理解には限界があり、他の人には自分の知らない経験がある</strong>と謙虚に認めるためだ。</p>
+<p>これこそ、私がゴルフを知る価値があると思う主な理由である。</p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>06 | Why I recommend becoming familiar with golf</h2>
+<p>If someone asks me today why golf may be worth learning about or taking part in modestly, I would not say, “Because wealthy people are there.” Nor would I say, “Because someone there may recommend a stock that will soar.”</p>
+<p>Those are unreliable reasons and they place the wrong expectations on human relationships. My recommendation has three more modest foundations.</p>
+<h3>6.1 It may bring us into contact with people unlike ourselves</h3>
+<p>In Japan, some entrepreneurs, professionals, and industry participants maintain relationships through golf. If our work or research overlaps with theirs, knowing something about the game may make ordinary future interaction easier.</p>
+<p>This does not justify approaching people merely for their money or status. Worthwhile relationships should rest on mutual respect and natural conversation.</p>
+<h3>6.2 It creates an alternative to formal meetings</h3>
+<p>Offices tend to be places to discuss tasks. A shared sport or everyday activity may allow a wider range of experiences to come into the conversation.</p>
+<p>An entrepreneur's experience may help a younger person understand the difficulties of running a business. A retiree's experience may prompt reflection on time and family. The experiences of someone working in an ordinary service role may teach an executive something as well.</p>
+<p>The exchange of knowledge is not a one-way gift from the powerful to everyone else. Every life contains experiences worth hearing.</p>
+<h3>6.3 It reminds us not to remain only in familiar circles</h3>
+<p>It is natural to spend time with people who share our experience. Family, friends, colleagues, and our church communities can offer essential support; there is nothing wrong with that.</p>
+<p>We can nevertheless remain open to people of different ages, professions, and backgrounds when the opportunity arises. The goal is not higher status, but the humility to recognize that <strong>our understanding of the world is incomplete, and others may have lived through things we have not.</strong></p>
+<p>That is my principal reason for finding golf worth knowing about.</p>
+</div></section><section class="chapter" id="chapter-07"><div class="chapter-id">CHAPTER 07 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>07｜机会成本要求我们同样认真考虑：什么时候不应该打高尔夫？</h2>
+<p>研究机会成本，不能只谈参加高尔夫可能得到什么，也必须谈它可能占用什么。</p>
+<p>高尔夫需要时间，某些球场需要不低的费用。如果进一步加入高额会员制俱乐部，还可能形成长期经济负担。</p>
+<p>对于需要养家、供孩子读书、偿还债务或积累必要储蓄的人来说，这些成本不能忽略。</p>
+<p>如果一位年轻人收入有限，却为了进入所谓高端商业圈而超出能力消费，那么这种选择未必明智。</p>
+<p>他可能放弃了更值得投入的事情：陪伴家人、认真学习、提升专业能力、保持健康、参与教会生活与服事，或者安静休息。这些事情的价值，并不能完全通过可能获得多少商业机会来衡量。</p>
+<p>因此，我推荐人们接触高尔夫，并不是要求每个人都必须去打球，更不是鼓励通过昂贵消费换取社会关系。</p>
+<p>如果有经济条件、有兴趣，而且适合自己的生活安排，可以尝试了解；如果不适合，也完全没有必要勉强。</p>
+<p>行业讲座、社区活动、志愿服务、专业交流和日常生活，同样可能带来新的相遇。</p>
+<p><strong>高尔夫不是必须走的道路，只是许多可能的道路之一。</strong></p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>07｜機会費用は「ゴルフをしないほうがよいとき」も考えさせる</h2>
+<p>機会費用を真剣に考えるなら、ゴルフで得られるかもしれないものだけでなく、代わりに失うものも検討しなければならない。</p>
+<p>ゴルフには時間が必要で、費用が高いコースもある。高額な会員制クラブに入れば、継続的な負担も生じる。</p>
+<p>家族を養い、子どもの学費を払い、借金を返し、必要な貯蓄を作っている人にとって、これは無視できない。</p>
+<p>収入が限られた若い人が、いわゆる上流のビジネス人脈に入るために無理な支出をするなら、賢い選択とは限らない。</p>
+<p>その時間とお金で、家族と過ごし、勉強し、仕事の力を高め、健康を守り、教会の生活や奉仕に参加し、あるいは静かに休むこともできる。こうした価値は、ビジネス上の出会いの数では測れない。</p>
+<p>だから私は、すべての人にゴルフを義務づけたいわけでも、お金をかけて人脈を買うことを勧めたいわけでもない。</p>
+<p>経済的にも時間的にも無理がなく、興味があるなら試してみればよい。合わないなら、無理をする必要はない。</p>
+<p>業界の勉強会、地域活動、ボランティア、専門的な交流、普段の生活にも、新しい出会いはある。</p>
+<p><strong>ゴルフは通らなければならない道ではない。多くの道のうちの一つにすぎない。</strong></p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>07 | Opportunity cost also asks: when should we not play golf?</h2>
+<p>An honest study of opportunity cost must examine not only what we might gain from golf but also what it displaces.</p>
+<p>Golf requires time and can be expensive. Membership in certain clubs adds a substantial continuing financial commitment.</p>
+<p>For someone supporting a family, paying children's school fees, repaying debt, or building necessary savings, these are real costs.</p>
+<p>If a young person with limited income overspends in an attempt to enter a supposedly elite business circle, the decision may be unwise.</p>
+<p>They may be giving up something more valuable: time with family, serious study, professional growth, health, participation in church life and service, or quiet rest. Their value cannot be fully measured by the number of business contacts produced.</p>
+<p>I do not recommend golf as an obligation or advocate buying social relationships through expensive consumption.</p>
+<p>Those who can afford it, enjoy it, and can accommodate it within their responsibilities may explore it. Those for whom it is unsuitable have no reason to force themselves.</p>
+<p>Industry talks, community activities, volunteering, professional groups, and everyday life can also provide meaningful encounters.</p>
+<p><strong>Golf is not a required road. It is one of many possible roads.</strong></p>
+</div></section><section class="chapter" id="chapter-08"><div class="chapter-id">CHAPTER 08 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>08｜不要把别人当作获取机会的工具</h2>
+<p>谈论商业人脉时，我认为有一个特别需要警惕的倾向：把人与人之间的关系，完全按照经济利益来衡量。</p>
+<p>认识一个人，便想着能否获得业务；与人交流，便期待得到有价值的信息；参加活动，便计算将来是否能够带来回报。</p>
+<p>这种心态可能使人逐渐失去对他人本身的尊重。</p>
+<p>从我的经历来看，那位老人当时并没有因为我能够为他提供商业价值，才愿意与我交谈。至少根据我所知道的事实，我们之间并不存在明确的利益交换。</p>
+<p>他提出了一个建议。我听见了，也作出了自己的选择。后来发生的事情，超出了我最初的预料。</p>
+<p>因此，如果今天我推荐别人接触高尔夫，我希望推荐的是一种更加开放和尊重的态度。</p>
+<p>认真倾听别人；愿意了解不同的人生经历；在力所能及的范围内帮助别人；不因为对方的职业、收入和身份，就决定是否值得与他交流。</p>
+<p>这也意味着，关系不必总是产生经济回报。一段普通的友谊，本身就可以有价值。一次真诚的交谈，即使没有带来商业机会，也不意味着浪费了时间。</p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>08｜人を機会獲得のための道具にしない</h2>
+<p>ビジネスの人脈を語るとき、私は一つの傾向を警戒している。人間関係のすべてを経済的な損得だけで測ることだ。</p>
+<p>人と知り合えば仕事につながるか考え、会話すれば有益な情報を期待し、イベントに参加すれば将来の見返りを計算する。</p>
+<p>そのような姿勢は、人そのものに対する敬意を少しずつ失わせるおそれがある。</p>
+<p>私の知る限り、あの年配の男性は、私から商業的な利益を得られるから声をかけたのではなかった。私たちの間に明確な利益交換はなかった。</p>
+<p>その方は一つの提案をしてくれた。私は聞き、自分で判断した。その後のことは当初の予想を超えていた。</p>
+<p>だから、ゴルフに触れることを勧めるときに大切にしたいのは、開かれた、相手を尊重する態度だ。</p>
+<p>人の話をよく聞き、自分とは異なる経験を知ろうとし、できる範囲で助け、職業・収入・肩書きだけで話す価値のある相手かどうかを決めない。</p>
+<p>関係は常に経済的利益を生む必要はない。普通の友情そのものに価値がある。商機に結びつかなくても、誠実な対話が無駄な時間になるわけではない。</p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>08 | Do not turn people into instruments for finding opportunities</h2>
+<p>One tendency in discussions of business networking worries me: measuring every human relationship entirely by its economic usefulness.</p>
+<p>We meet someone and immediately ask whether they can bring a deal. We enter a conversation expecting valuable information. We attend an event calculating the future return.</p>
+<p>Such a mindset can slowly erode respect for people as people.</p>
+<p>As far as I know, the elderly gentleman did not speak to me because I could offer him something commercially valuable. There was no explicit exchange of benefits between us.</p>
+<p>He offered a suggestion. I heard it and made a choice. What happened next exceeded my expectations.</p>
+<p>That is why, when I recommend exposure to golf, I mean an attitude of openness and respect: listen carefully; learn about lives unlike your own; help where you can; do not decide who deserves conversation on the basis of job title, income, or status.</p>
+<p>Human relationships need not always generate economic returns. An ordinary friendship has value in itself. A sincere conversation is not time wasted merely because no business opportunity follows.</p>
+</div></section><section class="chapter" id="chapter-09"><div class="chapter-id">CHAPTER 09 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>09｜从投资成功到对风险的敬畏</h2>
+<p>我的那次股票投资，最终得到了一个非常好的结果。但我并不愿意将它作为一种投资方法推荐给别人。</p>
+<p>因为我们无法保证，一条来自偶然交谈的股票建议，下一次仍然正确。企业可能经营失败，市场可能高估资产，投资者可能因为杠杆或流动性问题而遭受重大损失。即使投资判断最终正确，也可能在过程中承担难以承受的波动。</p>
+<p>因此，一次投资的成功，与一种投资方法是否可靠，是两个不同的问题。</p>
+<p>当年那只股票上涨近二十倍，是我的亲身经历。但如果研究如何投资，就必须进一步理解企业、财务报表、估值、资本配置和风险控制。</p>
+<p>还有一个需要认真面对的问题：<strong>我当时的收益，并不意味着自己比那些没有获得类似收益的人更加聪明或更加努力。</strong></p>
+<p>不同的人拥有不同的信息、资金、时间和经济处境。投资结果不能成为评价一个人人生价值的依据。</p>
+<p>作为基督徒，我更愿意把这段经历当作值得感恩、也值得保持谦卑的往事。所获得的金钱，首先帮助我解决了学费问题。而它对我更长远的影响，则是让我开始理解资本市场，并逐渐意识到需要谨慎对待财富。</p>
+<p>财富应当被妥善管理，而不是成为骄傲或安全感的唯一来源。</p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>09｜投資の成功から、リスクへの畏れへ</h2>
+<p>あの株式投資は、結果として非常に恵まれたものになった。しかし、情報を得た方法そのものを一般的な投資手法として勧めるつもりはない。</p>
+<p>何気ない会話で聞いた銘柄が、次も正しいとは限らない。企業は失敗しうる。市場は資産を過大評価することがある。レバレッジや流動性の問題で大きな損失を被ることもある。最終的に判断が正しくても、途中の価格変動に耐えられない場合もある。</p>
+<p><strong>一度の投資成功と、信頼できる投資手法は別のものだ。</strong></p>
+<p>あの株価が20倍近く上がったことは私の経験である。しかし、投資を真剣に学ぶには、企業、財務諸表、評価額、資本配分、リスク管理について理解を深める必要がある。</p>
+<p>そして、もう一つ認めるべきことがある。<strong>あの収益は、同じような利益を得なかった人より私のほうが賢く、努力家だったことを意味しない。</strong></p>
+<p>人には異なる情報、資金、時間、経済事情がある。運用成績は、人間の価値を評価する基準ではない。</p>
+<p>クリスチャンとして、私は感謝と謙遜をもってこの出来事を思い返したい。お金はまず学費を支えてくれた。そして長く残ったものは、資本市場を知るきっかけと、富を慎重に扱う必要への気づきだった。</p>
+<p>富は責任をもって管理すべきものであり、誇りや安心の唯一の源にしてはならない。</p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>09 | From a successful investment to respect for risk</h2>
+<p>My stock investment had a remarkably good outcome. But I would not recommend the way I first encountered it as a general investment method.</p>
+<p>We cannot assume that a share tip picked up in a casual conversation will be right next time. A company may fail, the market may overvalue its assets, and investors may suffer significant losses from leverage or poor liquidity. Even a thesis that proves correct can involve volatility beyond what someone can bear.</p>
+<p><strong>A successful investment and a reliable investment process are different things.</strong></p>
+<p>The near twentyfold rise is part of my personal experience. But studying investing responsibly requires learning about companies, financial statements, valuation, capital allocation, and risk management.</p>
+<p>I must also acknowledge something important: <strong>that result does not mean I was smarter or more hardworking than those who never had a similar gain.</strong></p>
+<p>People have different information, means, time horizons, and economic circumstances. Investment performance is not a measure of a human being's worth.</p>
+<p>As a Christian, I prefer to remember the experience with gratitude and humility. The money first helped me meet my tuition obligation. Its longer-lasting influence was to introduce me to capital markets and the need for care in handling wealth.</p>
+<p>Money should be stewarded responsibly, not turned into a source of pride or our only sense of security.</p>
+</div></section><section class="chapter" id="chapter-10"><div class="chapter-id">CHAPTER 10 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>10｜真正值得研究的，是机会如何进入一个人的生活</h2>
+<p>如果从商业研究的角度回看这段经历，可以得到一条可能的机制链：</p>
+<p><strong>共同环境 → 重复接触 → 自然交谈 → 新信息出现 → 个人作出选择 → 不确定的结果。</strong></p>
+<p>这条链条并不是成功公式。每一个环节都可能中断。有些相遇只是一句问候，有些交谈没有带来新的信息，有些建议即使听起来合理，最终也可能被证明错误。</p>
+<p>更重要的是，我们无法预先安排每一次有意义的相遇。</p>
+<p>因此，真正值得主动经营的，不是对特定结果的期待，而是一些我们能够承担的事情：认真履行日常责任；愿意学习自己尚不了解的知识；尊重来自不同背景的人；保持独立判断；不轻信未经核实的投资建议；在经济能力允许的范围内，参与适合自己的活动。</p>
+<p>同时，也承认自己并不能掌控所有事情。这些行为不能保证一个人获得财富，但它们有助于使人在面对新的信息和选择时，拥有更加稳健的判断基础。</p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>10｜機会はどのように人生に入ってくるのか</h2>
+<p>ビジネス研究の視点で整理すると、あの経験には次のような過程があったと考えられる。</p>
+<p><strong>共通の場 → 繰り返しの接触 → 自然な会話 → 新しい情報 → 個人の判断 → 不確実な結果。</strong></p>
+<p>これは成功の公式ではない。どの段階でも途切れうる。挨拶だけで終わる出会いもある。新しい情報のない会話もある。もっともらしい助言が間違っていることもある。</p>
+<p>何より、意味のある出会いをすべて事前に計画することはできない。</p>
+<p>だから、特定の結果を無理に求めるより、自分が責任を持てることに向き合いたい。日々の務めを果たす。知らないことを学ぼうとする。異なる背景の人を尊重する。自分の頭で判断する。未確認の投資情報をうのみにしない。経済的に無理のない活動に参加する。</p>
+<p>同時に、すべてを支配できるわけではないと認める。こうした姿勢が富を保証することはない。それでも、新しい情報や選択肢に出会ったとき、より落ち着いて判断する助けになるだろう。</p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>10 | How does an opportunity enter a person's life?</h2>
+<p>In business-research terms, my experience suggests a possible sequence:</p>
+<p><strong>Shared environment → repeated encounters → natural conversation → new information → personal decision → uncertain outcome.</strong></p>
+<p>It is not a formula for success. Every link may break. Some meetings amount to no more than a greeting; some conversations contain nothing new; some plausible suggestions ultimately prove wrong.</p>
+<p>More importantly, we cannot schedule every meaningful encounter in advance.</p>
+<p>So rather than trying to force a particular outcome, we can attend to what is within our responsibility: do our everyday duties well, stay willing to learn, respect people from different backgrounds, exercise independent judgment, avoid unverified investment tips, and join suitable activities within our means.</p>
+<p>At the same time, we can acknowledge that we do not control everything. These habits do not guarantee wealth. They may, however, help us respond to new information with steadier judgment.</p>
+</div></section><section class="chapter" id="chapter-11"><div class="chapter-id">CHAPTER 11 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>11｜研究结论：高尔夫真正值得我们接触的是什么？</h2>
+<p>本文的研究结论，可以分为四个层次。</p>
+<p><strong>第一，事实层面。</strong></p>
+<p>在我的学生时代，一次发生于高尔夫球场的交流，使我接触到一只股票。我随后买入，该股票后来上涨将近二十倍，我在其价值远超学费需求后选择卖出。这是个人经历，而非可供复制的投资绩效记录。</p>
+<p><strong>第二，研究证据层面。</strong></p>
+<p>日本企业网络研究发现，高尔夫与部分经营者之间的商业交易关系存在统计关联。但不能因此证明参加高尔夫会提高投资成功率。</p>
+<p><strong>第三，合理推论层面。</strong></p>
+<p>跨越不同信息环境的人际交流，可能使一个人接触到日常圈子里不常见的知识、观点和合作机会。高尔夫可能是这种交流的媒介之一，但不是唯一的媒介。</p>
+<p><strong>第四，价值判断层面。</strong></p>
+<p>人与人之间的交流，不应只为谋取经济利益。珍惜新的机会，也不意味着必须追逐每一个机会。我们需要综合考虑时间、金钱、责任、家庭、健康及信仰生活。</p>
+<p>因此，我推荐人们在合适的条件下接触高尔夫，并不是因为它可以让人获得财富，而是因为它可能提供一个不同于日常生活的交流环境，让我们有机会听见不同的经验，认识自身认知的局限。</p>
+<p>至于这样的交流将来会带来什么结果，没有人能够保证。</p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>11｜研究結論：ゴルフに触れる本当の意義</h2>
+<p>本報告の結論は、四つの水準に分けて考えたい。</p>
+<p><strong>第一、個人の事実。</strong> 学生時代の私は、ゴルフ場での会話を通じてある株式を知り、購入した。株価はその後ほぼ20倍に上昇し、学費に必要な額を大きく超えた段階で売却した。これは個人の経験であり、再現可能な投資成績の証明ではない。</p>
+<p><strong>第二、研究上の証拠。</strong> 日本の企業ネットワーク研究には、ゴルフと一部経営者の取引関係に統計的な関連が見られる。ただし、ゴルフが投資成功率を高めるとは示されていない。</p>
+<p><strong>第三、条件付きの推論。</strong> 異なる情報環境に属する人との交流は、普段の生活圏にはない知識、視点、協力の可能性をもたらすことがある。ゴルフはその場の一つだが、唯一ではない。</p>
+<p><strong>第四、価値判断。</strong> 人と交流する目的を金銭的利益だけにしてはならない。機会を大切にすることは、すべての機会を追いかけることではない。時間、お金、責任、家族、健康、信仰生活を合わせて考える必要がある。</p>
+<p>私が条件の合う人にゴルフを勧めるのは、それで豊かになれるからではない。普段と異なる場所で人の経験に耳を傾け、自分の知識の限界に気づく可能性があるからだ。</p>
+<p>その出会いの結果がどうなるかを約束できる人はいない。</p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>11 | Research conclusion: what makes golf worth exploring?</h2>
+<p>The conclusions of this report fall into four distinct categories.</p>
+<p><strong>First: personal fact.</strong> During my student years, a conversation at a golf course introduced me to a stock. I bought it; its price subsequently rose almost twentyfold; and I sold once its value exceeded my tuition needs by a wide margin. This is a personal account, not a reproducible investment-performance record.</p>
+<p><strong>Second: research evidence.</strong> Japanese business-network research has found an association between golf and transaction ties among some executives. This does not establish that participating in golf improves investment success rates.</p>
+<p><strong>Third: conditional inference.</strong> Contact across information environments may introduce knowledge, perspectives, and cooperation opportunities that do not usually circulate in one's everyday circle. Golf can be one venue, but it is not the only one.</p>
+<p><strong>Fourth: value judgment.</strong> We should not speak with people only for financial gain. Appreciating a new opportunity does not require chasing every opportunity. We must consider time, money, responsibilities, family, health, and the life of faith.</p>
+<p>I recommend becoming familiar with golf when circumstances make it suitable—not because the activity will make anyone rich, but because it may offer a different setting in which to hear others' experience and recognize our own limits of knowledge.</p>
+<p>No one can promise what such encounters will bring.</p>
+</div></section><section class="chapter chapter-12" id="chapter-12"><div class="chapter-id">CHAPTER 12 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>12｜终章：明天不在我的手中</h2>
+<p>直到今天，我仍然会想起学生时代在高尔夫球场工作的日子。</p>
+<p>那时候，我只是想把学费攒够。没有计划通过那里认识投资者，也没有想到，一位偶尔聊天的老人，会给我介绍一只后来上涨近二十倍的股票。</p>
+<p>如果有人问我，那段经历教会了我什么，我不会说：只要足够拼命，就一定能够改变命运。也不会说：只要提高认知，就一定能够获得财富。</p>
+<p>我更愿意说：<strong>我们应当认真面对今天，却也应当谦卑地承认，明天并不完全掌握在自己手中。</strong></p>
+<p>当年，我所做的只是尽可能承担学业和生活的责任。那段不曾预料的相遇，以及后来发生的事情，成为我人生中值得感恩的一部分。</p>
+<p>对我来说，这不是关于一个人如何凭借本事取得成功的故事。它更像是在提醒我：人的知识有限，人的能力有限，能够预先安排的事情也有限。</p>
+<p>我们可以尽心工作，却不必以为所有结果都由自己的努力决定；可以不断学习，却不必因此认为自己比别人高明；可以珍惜得到的机会，却不必把每一次经济收益都解释为自己理所应得的奖赏。</p>
+<p>作为基督徒，我相信未来值得交托给神。这样的信靠，并不是不再努力，也不是忽略责任，而是在尽责之余，不把自己当成命运的主人。</p>
+<p>所以，我仍然愿意向年轻人推荐：在条件允许时，可以去了解高尔夫，接触不同的职业与生活经验，学习倾听那些与自己经历不同的人。</p>
+<p>但不必带着一定要得到什么的期待；不必刻意讨好有财富、有地位的人；更不必为了进入某个圈层，牺牲家庭、生活与自己真正珍惜的事情。</p>
+<p>因为人的价值，从来不是由他认识多少有钱人、积累多少资产，或者获得多少投资收益来决定。</p>
+<p><strong>我们珍惜机会，是因为时间宝贵；我们保持谦卑，是因为明天未知；我们认真生活，是因为今天仍有应当承担的责任。</strong></p>
+<p>多年之后，我想保留的不是那只股票上涨了多少倍，而是那次相遇让我学会的感恩，以及对自己有限的认识。</p>
+<p><strong>我无法知道明天会遇见谁，也无法安排每一个结果。但我愿意认真度过今天，并以信靠和感恩面对尚未到来的明天。</strong></p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>12｜終章：明日は私の手の中にない</h2>
+<p>今でも、学生時代にあのゴルフ場で働いた日々を思い出す。</p>
+<p>当時の望みは、ただ学費を貯めることだった。投資家と知り合う計画などなかった。時折話す年配の男性が、のちに20倍近く上がる株を教えてくれるとは思いもしなかった。</p>
+<p>この経験から何を学んだかと尋ねられても、頑張れば必ず運命を変えられるとは言わない。知識を高めれば必ず富を得られるとも言わない。</p>
+<p>むしろ、こう言いたい。<strong>今日を誠実に生きながら、明日が完全に自分の手の中にあるわけではないと、謙虚に認めたい。</strong></p>
+<p>私は学業と生活上の責任を果たそうとしていただけだった。予期しない出会いと、その後の出来事は、感謝すべき人生の一部になった。</p>
+<p>私にとって、これは自分の能力だけで成功を勝ち取った物語ではない。人の知識には限りがあり、能力には限りがあり、先のことを計画できる範囲にも限りがあると教えてくれる出来事だ。</p>
+<p>一生懸命働いても、結果のすべてが努力で決まるとは考えない。学び続けても、自分が他人より優れているとは考えない。得られた機会を喜んでも、経済的利益を当然の報酬だとみなさない。</p>
+<p>クリスチャンとして、私は未来を神様に委ねられると信じている。それは働くことも責任を果たすこともやめるという意味ではない。自分を人生のすべての支配者だと思わないということだ。</p>
+<p>だからこそ、条件が許すなら、若い人にもゴルフを知り、違う仕事や背景を持つ人に出会い、その経験に耳を傾けてほしい。</p>
+<p>しかし、見返りを期待する必要はない。富や地位のある人にこびる必要もない。ある集まりに入るために、家族や大切な暮らしを犠牲にする必要もない。</p>
+<p>人の価値は、知り合いの富裕層の数、持っている資産、投資収益によって決まるものではない。</p>
+<p><strong>時間が貴重だから機会を大切にする。明日が分からないから謙虚でいる。今日果たすべき責任があるから、誠実に生きる。</strong></p>
+<p>何年たっても残しておきたいのは、株価が何倍になったかという数字ではない。あの出会いが教えてくれた感謝と、自分の限界についての気づきだ。</p>
+<p><strong>明日誰に会うのかも、すべての結果も、私には決められない。それでも今日を誠実に生き、これからの日々を信頼と感謝をもって迎えたい。</strong></p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>12 | Epilogue: Tomorrow is not in my hands</h2>
+<p>I still remember my student days working at that golf course.</p>
+<p>All I wanted was to save enough for tuition. I had no plan to meet investors there, and no idea that an elderly man with whom I sometimes chatted would introduce a stock that would later rise nearly twentyfold.</p>
+<p>If someone asks what the experience taught me, I would not say that working hard enough guarantees a change of destiny. Nor would I say that better knowledge guarantees wealth.</p>
+<p>I would rather say: <strong>we should face today responsibly while humbly acknowledging that tomorrow is not entirely in our hands.</strong></p>
+<p>I was doing my best to meet the responsibilities of study and life. That unexpected meeting and what followed became part of my story for which I am grateful.</p>
+<p>To me, this is not a story about a person triumphing by his own ability. It reminds me instead that human knowledge and ability are limited, and so is our power to plan what comes next.</p>
+<p>We may work conscientiously without believing that effort determines every result. We may keep learning without considering ourselves superior. We may appreciate opportunities without treating every financial gain as a reward we are entitled to receive.</p>
+<p>As a Christian, I believe the future is something I can entrust to God. That trust does not mean abandoning work or responsibility. It means not making myself the master of my own fate.</p>
+<p>So I would still encourage younger people, when circumstances allow, to learn about golf, meet people from different professions and backgrounds, and listen to experiences unlike their own.</p>
+<p>But there is no need to expect a reward, flatter the wealthy or influential, or sacrifice family and what truly matters merely to enter a particular circle.</p>
+<p>A person's worth has never depended on the number of wealthy people they know, the assets they accumulate, or their investment returns.</p>
+<p><strong>We value opportunities because time is precious; we remain humble because tomorrow is uncertain; we live responsibly because today still holds duties entrusted to us.</strong></p>
+<p>Years later, what I wish to keep is not the numerical multiple of a stock price, but the gratitude that encounter taught me and a clearer awareness of my limitations.</p>
+<p><strong>I do not know whom I will meet tomorrow, and I cannot arrange every outcome. But I want to live today faithfully, and face the days to come with trust and gratitude.</strong></p>
+</div></section><section class="chapter chapter-13" id="chapter-13"><div class="chapter-id">CHAPTER 13 <span> / </span> UNIXSHELL RESEARCH</div><div class="t-block t-zh lang-content" lang="zh-CN"><h2>13｜研究依据与局限</h2>
+<p><strong>S01｜个人经历。</strong> 依据作者本人陈述整理：学生时代初到日本，在高尔夫球场从事清洁工作；因需要学费而频繁工作；与一位经常见面的老人发生关于投资的交流；根据建议买入股票；股票后来上涨将近二十倍；在股票价值远超学费需求时卖出。未独立核验交易日期、股票名称、实际买卖价格和个人实现收益金额。</p>
+<p><strong>S02｜Golfing CEOs。</strong> Izumi, Shigeoka &amp; Yagasaki (2024), <em>Labour Economics</em>, 91, 102639. <a href="https://doi.org/10.1016/j.labeco.2024.102639" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.labeco.2024.102639</a></p>
+<p><strong>S03｜The Strength of Weak Ties。</strong> Mark S. Granovetter (1973), <em>American Journal of Sociology</em>. <a href="https://doi.org/10.1086/225469" target="_blank" rel="noopener noreferrer">https://doi.org/10.1086/225469</a></p>
+<p><strong>S04｜A causal test of the strength of weak ties。</strong> Rajkumar et al. (2022), <em>Science</em>. <a href="https://doi.org/10.1126/science.abl4476" target="_blank" rel="noopener noreferrer">https://doi.org/10.1126/science.abl4476</a></p>
+<p><strong>研究限制：</strong> 本文不认为个人投资成功能够证明高尔夫具有普遍的经济回报，也不认为参加高尔夫必然提高商业信息质量。关于信仰的段落属于作者的人生理解与价值立场，不作为某项投资成功原因的实证证明。</p>
+<p>本文所讨论的商业信息交流，应遵守适用的保密义务、利益冲突管理及内幕交易法律要求。</p>
+<p><strong>全文立场：鼓励谦卑学习、珍惜相遇、审慎判断与尽责生活，不鼓励财富崇拜、阶层攀附或将信仰工具化。</strong></p>
+</div><div class="t-block t-ja lang-content" lang="ja"><h2>13｜資料と研究上の限界</h2>
+<p><strong>S01｜個人の経験。</strong> 著者本人の説明に基づく。学生として日本に来て、学費のためにゴルフ場で清掃の仕事をしたこと。顔なじみの年配の男性と投資について会話したこと。その方が紹介した株式を購入し、株価がその後ほぼ20倍になり、学費を大きく超える価値となった時点で売却したこと。銘柄、売買日、売買価格、実現した個人の利益額は独立に検証していない。</p>
+<p><strong>S02｜Golfing CEOs。</strong> Izumi, Shigeoka &amp; Yagasaki (2024), <em>Labour Economics</em>, 91, 102639. <a href="https://doi.org/10.1016/j.labeco.2024.102639" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.labeco.2024.102639</a></p>
+<p><strong>S03｜The Strength of Weak Ties。</strong> Mark S. Granovetter (1973), <em>American Journal of Sociology</em>. <a href="https://doi.org/10.1086/225469" target="_blank" rel="noopener noreferrer">https://doi.org/10.1086/225469</a></p>
+<p><strong>S04｜A causal test of the strength of weak ties。</strong> Rajkumar et al. (2022), <em>Science</em>. <a href="https://doi.org/10.1126/science.abl4476" target="_blank" rel="noopener noreferrer">https://doi.org/10.1126/science.abl4476</a></p>
+<p><strong>研究上の限界：</strong> 個人的な投資成功によって、ゴルフに普遍的な経済的利益があることは証明できない。ゴルフが商業情報の質を高めると断定する根拠もない。信仰に関する記述は著者の人生観と価値観であり、信仰が特定の投資成果を生んだという実証的主張ではない。</p>
+<p>商業情報を交換する際には、守秘義務、利益相反管理、インサイダー取引規制など、適用される法令とルールを守らなければならない。</p>
+<p><strong>本報告の立場：謙虚に学び、出会いを大切にし、慎重に判断し、日々の責任を果たす。富を崇拝せず、階層的地位を追わず、信仰を投資の手段にしない。</strong></p>
+</div><div class="t-block t-en lang-content" lang="en"><h2>13 | Sources and limitations</h2>
+<p><strong>S01 | Personal account.</strong> Based on the author's description: arriving in Japan as a student; working as a cleaner at a golf course to pay tuition; occasionally speaking with an elderly regular; buying a stock he mentioned; observing the share price rise by almost twentyfold; selling once its value was well beyond the tuition needed. The trade dates, security, purchase and sale prices, and realized personal profit were not independently verified.</p>
+<p><strong>S02 | Golfing CEOs.</strong> Izumi, Shigeoka &amp; Yagasaki (2024), <em>Labour Economics</em>, 91, 102639. <a href="https://doi.org/10.1016/j.labeco.2024.102639" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.labeco.2024.102639</a></p>
+<p><strong>S03 | The Strength of Weak Ties.</strong> Mark S. Granovetter (1973), <em>American Journal of Sociology</em>. <a href="https://doi.org/10.1086/225469" target="_blank" rel="noopener noreferrer">https://doi.org/10.1086/225469</a></p>
+<p><strong>S04 | A causal test of the strength of weak ties.</strong> Rajkumar et al. (2022), <em>Science</em>. <a href="https://doi.org/10.1126/science.abl4476" target="_blank" rel="noopener noreferrer">https://doi.org/10.1126/science.abl4476</a></p>
+<p><strong>Limits:</strong> One investor's success does not demonstrate a general economic return to golf, and participating in golf is not proven to raise the quality of business information. Statements about faith express the author's personal understanding and values; they are not offered as empirical proof that faith caused a particular investment outcome.</p>
+<p>Any exchange of business information must respect applicable confidentiality, conflict-of-interest, and insider-trading rules.</p>
+<p><strong>Editorial position: learning with humility, valuing encounters, exercising prudent judgment, and fulfilling responsibilities—without worshipping wealth, pursuing status, or turning faith into an investment technique.</strong></p>
+</div></section></article></div></main><footer class="report-footer"><div><div class="sign">◈ UNIXSHELL / EDITORIAL DOSSIER</div><p><span lang="zh-CN" class="t-inline t-zh">好好度过今天。明天，不在我的手中。</span><span lang="ja" class="t-inline t-ja">今日を誠実に。明日は、私の手の中にない。</span><span lang="en" class="t-inline t-en">Live today faithfully. Tomorrow is not in my hands.</span></p><p><span lang="zh-CN" class="t-inline t-zh">来源沿用作者上一版研究稿；本次为网页化整理，未对外部引用进行新的实时核查。</span><span lang="ja" class="t-inline t-ja">出典は前稿から継承。今回はウェブページ化を目的とし、外部資料のリアルタイム再検証は行っていない。</span><span lang="en" class="t-inline t-en">References are retained from the source manuscript; external works were not reverified in this page-conversion task.</span></p></div><div class="right"><div><span lang="zh-CN" class="t-inline t-zh">单文件 · CSS 内嵌 · 离线可读</span><span lang="ja" class="t-inline t-ja">単一HTML · 内蔵CSS · オフライン対応</span><span lang="en" class="t-inline t-en">Standalone HTML · inline CSS · offline ready</span></div><div style="margin-top:8px">© 2026 UNIXSHELL</div></div></footer></div><button id="topbutton" aria-label="Back to top" title="Back to top">↑</button></div><script>(function(){
+'use strict';
+const radios=[...document.querySelectorAll('input[name="language"]')];
+const titles={zh:'球场之外，看不见的机会 | UNIXSHELL',ja:'フェアウェイの向こうにある、見えない機会 | UNIXSHELL',en:'Beyond the Fairway: Opportunities We Cannot See | UNIXSHELL'};
+function sync(){const r=radios.find(x=>x.checked);if(!r)return;document.documentElement.lang=r.value==='zh'?'zh-CN':r.value;document.title=titles[r.value];try{localStorage.setItem('unixshell_golf_lang',r.value)}catch(e){}}
+try{const old=localStorage.getItem('unixshell_golf_lang');if(old&&radios.some(x=>x.value===old)){radios.find(x=>x.value===old).checked=true;}}catch(e){}
+radios.forEach(r=>r.addEventListener('change',sync));sync();
+let fontsize=17;
+const minus=document.getElementById('fontMinus'),plus=document.getElementById('fontPlus');
+minus?.addEventListener('click',()=>{fontsize=Math.max(15,fontsize-1);document.documentElement.style.setProperty('--body-font',fontsize+'px')});
+plus?.addEventListener('click',()=>{fontsize=Math.min(23,fontsize+1);document.documentElement.style.setProperty('--body-font',fontsize+'px')});
+const focus=document.getElementById('focusToggle');focus?.addEventListener('click',()=>{document.body.classList.toggle('focus-mode');focus.setAttribute('aria-pressed',String(document.body.classList.contains('focus-mode')))});
+document.getElementById('printButton')?.addEventListener('click',()=>window.print());
+const progress=document.getElementById('progress'),topbtn=document.getElementById('topbutton');
+let pending=false;function onscroll(){if(pending)return;pending=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';topbtn.classList.toggle('visible',scrollY>600);pending=false})}
+window.addEventListener('scroll',onscroll,{passive:true});onscroll();topbtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+if('IntersectionObserver' in window){const links=[...document.querySelectorAll('.toc a,.quick-nav a')];const obs=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}},{rootMargin:'-14% 0px -74% 0px',threshold:[0,.1,.3]});document.querySelectorAll('.chapter').forEach(x=>obs.observe(x));}
+})();</script></body></html>
